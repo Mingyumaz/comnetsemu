@@ -1358,7 +1358,7 @@
       "name" : "deparser",
       "id" : 0,
       "source_info" : {
-        "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+        "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
         "line" : 238,
         "column" : 8,
         "source_fragment" : "MyDeparser"
@@ -1414,7 +1414,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 151,
             "column" : 8,
             "source_fragment" : "hdr.p4calc.res = result; ..."
@@ -1433,7 +1433,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 154,
             "column" : 8,
             "source_fragment" : "tmp = hdr.ethernet.dstAddr"
@@ -1452,7 +1452,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 155,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.dstAddr = hdr.ethernet.srcAddr"
@@ -1471,7 +1471,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 156,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.srcAddr = tmp"
@@ -1490,7 +1490,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 159,
             "column" : 8,
             "source_fragment" : "standard_metadata.egress_spec = standard_metadata.ingress_port"
@@ -1539,7 +1539,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 151,
             "column" : 8,
             "source_fragment" : "hdr.p4calc.res = result; ..."
@@ -1558,7 +1558,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 154,
             "column" : 8,
             "source_fragment" : "tmp = hdr.ethernet.dstAddr"
@@ -1577,7 +1577,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 155,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.dstAddr = hdr.ethernet.srcAddr"
@@ -1596,7 +1596,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 156,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.srcAddr = tmp"
@@ -1615,7 +1615,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 159,
             "column" : 8,
             "source_fragment" : "standard_metadata.egress_spec = standard_metadata.ingress_port"
@@ -1654,7 +1654,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 151,
             "column" : 8,
             "source_fragment" : "hdr.p4calc.res = result; ..."
@@ -1673,7 +1673,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 154,
             "column" : 8,
             "source_fragment" : "tmp = hdr.ethernet.dstAddr"
@@ -1692,7 +1692,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 155,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.dstAddr = hdr.ethernet.srcAddr"
@@ -1711,7 +1711,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 156,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.srcAddr = tmp"
@@ -1730,7 +1730,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 159,
             "column" : 8,
             "source_fragment" : "standard_metadata.egress_spec = standard_metadata.ingress_port"
@@ -1769,7 +1769,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 151,
             "column" : 8,
             "source_fragment" : "hdr.p4calc.res = result; ..."
@@ -1788,7 +1788,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 154,
             "column" : 8,
             "source_fragment" : "tmp = hdr.ethernet.dstAddr"
@@ -1807,7 +1807,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 155,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.dstAddr = hdr.ethernet.srcAddr"
@@ -1826,7 +1826,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 156,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.srcAddr = tmp"
@@ -1845,7 +1845,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 159,
             "column" : 8,
             "source_fragment" : "standard_metadata.egress_spec = standard_metadata.ingress_port"
@@ -1884,7 +1884,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 151,
             "column" : 8,
             "source_fragment" : "hdr.p4calc.res = result; ..."
@@ -1903,7 +1903,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 154,
             "column" : 8,
             "source_fragment" : "tmp = hdr.ethernet.dstAddr"
@@ -1922,7 +1922,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 155,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.dstAddr = hdr.ethernet.srcAddr"
@@ -1941,7 +1941,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 156,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.srcAddr = tmp"
@@ -1960,7 +1960,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 159,
             "column" : 8,
             "source_fragment" : "standard_metadata.egress_spec = standard_metadata.ingress_port"
@@ -1982,7 +1982,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 183,
             "column" : 8,
             "source_fragment" : "mark_to_drop(standard_metadata)"
@@ -2004,7 +2004,7 @@
             }
           ],
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 183,
             "column" : 8,
             "source_fragment" : "mark_to_drop(standard_metadata)"
@@ -2018,7 +2018,7 @@
       "name" : "ingress",
       "id" : 0,
       "source_info" : {
-        "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+        "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
         "line" : 143,
         "column" : 8,
         "source_fragment" : "MyIngress"
@@ -2029,7 +2029,7 @@
           "name" : "MyIngress.calculate",
           "id" : 0,
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 186,
             "column" : 10,
             "source_fragment" : "calculate"
@@ -2068,7 +2068,7 @@
           "entries" : [
             {
               "source_info" : {
-                "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+                "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
                 "line" : 200,
                 "column" : 12,
                 "source_fragment" : "P4CALC_PLUS : operation_add()"
@@ -2087,7 +2087,7 @@
             },
             {
               "source_info" : {
-                "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+                "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
                 "line" : 201,
                 "column" : 12,
                 "source_fragment" : "P4CALC_MINUS: operation_sub()"
@@ -2106,7 +2106,7 @@
             },
             {
               "source_info" : {
-                "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+                "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
                 "line" : 202,
                 "column" : 12,
                 "source_fragment" : "P4CALC_AND : operation_and()"
@@ -2125,7 +2125,7 @@
             },
             {
               "source_info" : {
-                "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+                "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
                 "line" : 203,
                 "column" : 12,
                 "source_fragment" : "P4CALC_OR : operation_or()"
@@ -2144,7 +2144,7 @@
             },
             {
               "source_info" : {
-                "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+                "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
                 "line" : 204,
                 "column" : 12,
                 "source_fragment" : "P4CALC_CARET: operation_xor()"
@@ -2167,7 +2167,7 @@
           "name" : "tbl_operation_drop",
           "id" : 1,
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 213,
             "column" : 12,
             "source_fragment" : "operation_drop()"
@@ -2199,7 +2199,7 @@
           "name" : "node_2",
           "id" : 0,
           "source_info" : {
-            "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+            "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
             "line" : 210,
             "column" : 12,
             "source_fragment" : "hdr.p4calc.isValid()"
@@ -2224,7 +2224,7 @@
       "name" : "egress",
       "id" : 1,
       "source_info" : {
-        "filename" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4",
+        "filename" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4",
         "line" : 221,
         "column" : 8,
         "source_fragment" : "MyEgress"
@@ -2276,7 +2276,7 @@
       ["standard_metadata", "priority"]
     ]
   ],
-  "program" : "/home/vagrant/comnetsemu/examples/p4/calculator/calc.p4i",
+  "program" : "/home/p4/comnetsemu/examples/p4/calculator/calc.p4i",
   "__meta__" : {
     "version" : [2, 23],
     "compiler" : "https://github.com/p4lang/p4c"

@@ -28,7 +28,55 @@ git pull
 ./util/install.sh -a
 ```
 
-## **Step 2**: Install `P4-Utils` -> Manual Installation
+## **Step 2: Install BMv2 (Behavioral Model v2)**
+
+### First: Check if BMv2 is already installed
+
+Before installing BMv2, you can check if it's already available on your system:
+
+```bash
+simple_switch -h
+```
+
+* If this command prints help information or version info, **you already have BMv2 installed**.
+  You can **skip this step** and continue to the next one.
+
+* If you see **“command not found”**, follow the instructions below to install BMv2.
+
+---
+
+### Install BMv2 (Tested on Ubuntu 20.04)
+
+```bash
+cd ~
+git clone https://github.com/HapCommSys/ComNets2-Hands-on.git
+cd ComNets2-Hands-on
+./install_bmv2.sh
+```
+
+> ⏳ The installation may take a few minutes and requires sudo privileges.
+
+---
+
+### ✅ Verify installation
+
+After installation, test again:
+
+```bash
+simple_switch -h
+```
+
+You should now see a usage message like:
+
+```
+Usage: SWITCH_NAME [options] <path to JSON config file>
+Options:
+   ......
+```
+
+If this works, your BMv2 setup is complete!
+
+## **Step 3**: Install `P4-Utils` -> Manual Installation
 
 P4-Utils is an extension to *Mininet* that makes P4 networks easier to build, run and debug. P4-utils is strongly
 inspired by [p4app](https://github.com/p4lang/p4app). Here we only provide a quick summary of the main information
