@@ -5,6 +5,38 @@ CHANGELOG is added until Beta v0.1.5, notable changes after this version MUST be
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 And this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+-   The installer targets Ubuntu 26.04 LTS (Python 3.14, Docker 29, cgroup v2). Ubuntu 20.04 is no longer supported.
+-   Mininet is updated to 2.3.1b4 and is built by the playbook itself. The install.sh of Mininet is not used any more.
+-   BMv2, p4c and PI are installed from the p4lang repository for Ubuntu 26.04. The pip package p4runtime is not
+	installed any more: p4lang-pi contains the Python modules.
+-   Mininet and ComNetsEmu are installed with `pip --break-system-packages`, their dependencies with apt.
+	setup.py only gives lower bounds for the versions of the dependencies.
+-   Ryu is not installed any more: it does not run on Python 3.14. The applications in ./app that need a Ryu
+	controller are not ported.
+-   The command `controller` is provided by the test controller of Open vSwitch.
+-   cgroup v2: a DockerHost and its APP containers are created in a cgroup of their own
+	(`comnetsemu-<name>.slice` with the systemd cgroup driver). APP containers are siblings of the container of the
+	DockerHost and no longer nested below it. Use the new `DockerHost.updateResources()` to limit a DockerHost
+	together with its APP containers; `dins.update()` only limits the container of the DockerHost.
+-   The interactive shell of a DockerHost is started with `--noediting`.
+-   The test image dev_test is based on ubuntu:26.04.
+-   The P4 examples basic, calculator and ip-routing use P4Switch and P4DockerHost instead of P4-Utils.
+	They are part of `make test-examples`.
+
+### Added
+
+-   `P4Switch.runCLI()` to run commands of simple_switch_CLI, e.g. from a file with table entries.
+-   `P4DockerHost.setStaticRoute()` for a route through a gateway that does not answer ARP.
+
+### Fixed
+
+-   Every P4Switch got the device ID 0, so a second switch could not be started.
+-   router.p4 of the ip-routing example only routes IPv4 packets and drops packets whose TTL is used up.
+
 ## v0.3.1 - 2022-04-23
 
 ### Changed

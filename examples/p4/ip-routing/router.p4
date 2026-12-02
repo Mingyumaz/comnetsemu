@@ -95,7 +95,12 @@ control ingress(inout headers hdr,
     }
 
     apply {
-        routing_table.apply();
+        // Only IPv4 packets are routed. Packets that can not make another hop are dropped.
+        if (hdr.ipv4.isValid() && hdr.ipv4.ttl > 1) {
+            routing_table.apply();
+        } else {
+            drop();
+        }
     }
 
 }

@@ -42,6 +42,14 @@ run_examples() {
 	echo "- Run p4/single_switch example."
 	python3 ./topology.py
 	popd
+
+	for p4_example in basic calculator ip-routing; do
+		pushd "$PWD"
+		cd "./p4/$p4_example/"
+		echo "- Run p4/$p4_example example."
+		python3 ./topology.py
+		popd
+	done
 }
 
 run_additional_examples() {

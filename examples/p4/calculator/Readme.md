@@ -5,19 +5,22 @@
 The objective of this tutorial is to implement a basic calculator using a custom protocol header written in P4. The header will contain an operation to perform and two operands. When a switch receives a calculator packet header, it will execute the operation on the operands, and return the result to the sender.
 
 
-### Demo ###
+### Topology ###
 
 ```
-h1 ----  
-      |    
-      |    
-       s1|
-      |  
-      | 
-h2 ---- 
+h1 (10.0.1.10) ---1
+                   s1
+h2 (10.0.1.20) ---2
 ```
 
-### Introduction ###
+| File | Content |
+|---|---|
+| `topology.py` | The network, built with `P4Switch` and `P4DockerHost`. |
+| `calc.p4` | The P4 program of the calculator. |
+| `calc.py` | Driver program, runs on a host and sends the calculations. |
+| `s1-commands.txt` | Table entries for `--program basic` (see below). |
+
+### Header format ###
 
 To implement the calculator, you will need to define a custom calculator header, and implement the switch logic to parse header, perform the requested operation, write the result in the header, and return the packet to the sender.
 
@@ -61,32 +64,34 @@ field, and return the packet to the sender.
 
 ### Test in ComNetsEmu ###
 
-1. First of all you need to setup the environment on your Linux machine.
+1. Run the topology. The script sends five calculations from h1 as a test and opens the CLI.
 
-2. Run the Mininet topology.
+```bash
+cd ~/comnetsemu/examples/p4/calculator
+sudo python3 ./topology.py
+```
 
-`sudo python3 network_with_calc.py`
+```
+1+2 = 3
+7-4 = 3
+5|6 = 7
+5&6 = 4
+5^6 = 3
+```
 
-3. We've written a small Python-based driver program that will allow
-you to test your calculator. You can run the driver program directly
-from the Mininet command prompt:
+2. `calc.py` is a small Python-based driver program. The directory of this example is mounted
+in the hosts, so you can run it directly from the CLI:
 
 ```
 mininet> h1 python3 calc.py
 >
 ```
 
-4. The driver program will provide a new prompt, at which you can type
-basic expressions. The test harness will parse your expression, and
-prepare a packet with the corresponding operator and operands. It will
-then send a packet to the switch for evaluation. When the switch
-returns the result of the computation, the test program will print the
-result. However, because the calculator program is not implemented,
-you should see an error message.
-
+3. The driver program provides a new prompt, at which you can type basic expressions. It parses
+the expression, sends a packet with the operator and the operands to the switch, and prints the
+result that the switch sends back.
 
 ```
-*** Starting CLI:
 mininet> h1 python3 calc.py
 > 1+2
 The message send to switch is :  1+2
@@ -100,6 +105,20 @@ The result send back from server :  7
 > quit
 mininet> exit
 ```
+
+Expressions can also be given as arguments: `h1 python3 calc.py '8-3' '6&3'`.
+
+4. `calc.p4` only handles calculator packets and drops everything else, so `h1 ping h2` fails
+while it is loaded. To compare with a switch that only forwards IPv4, start the topology with
+the program of the [basic example](../basic):
+
+```bash
+sudo python3 ./topology.py --program basic
+```
+
+Now `pingall` works, and `h1 python3 calc.py '1+2'` gets no response.
+
+See the [overview](../Readme.md) for how the script works.
 
 ## Reference
 
