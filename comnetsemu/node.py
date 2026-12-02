@@ -13,6 +13,7 @@ import os
 import pty
 import select
 import shlex
+import subprocess
 import tempfile
 import time
 import socket
@@ -446,6 +447,28 @@ class P4DockerHost(DockerHost):
 
         return r
 
+    def setStaticRoute(self, dst: str, gw_ip: str, gw_mac: str, intf=None):
+        """Add a route through a gateway with a static MAC address.
+
+        P4 programs usually do not answer ARP requests. The MAC address of the
+        gateway (e.g. the port of the P4 switch) is therefore set statically.
+
+        :param dst: Destination of the route, e.g. 10.0.0.0/16 or default.
+        :type dst: str
+        :param gw_ip: IP address of the gateway.
+        :type gw_ip: str
+        :param gw_mac: MAC address of the gateway.
+        :type gw_mac: str
+        :param intf: Interface or interface name. The default interface is used if not given.
+        """
+        ifce = self.intf(intf)
+        self.cmd(
+            "ip neigh replace {} lladdr {} dev {} nud permanent".format(
+                gw_ip, gw_mac, ifce.name
+            )
+        )
+        self.cmd("ip route replace {} via {} dev {}".format(dst, gw_ip, ifce.name))
+
     def describe(self):
         info("**********\n")
         output("Network configuration for P4 host: {}\n".format(self.name))
@@ -480,13 +503,14 @@ class P4Switch(Switch):
     :type pcap_dump: bool
     :param log_console: Whether to log into console
     :type log_console: bool
-    :param device_id: Unique ID for the switch
+    :param device_id: Unique ID for the switch. The default 0 assigns the next free ID.
     :type device_id: int
     :param enable_debugger: Whether to enable debugger
     :type enable_debugger: bool
     """
 
-    device_id = 0
+    # The device ID given to the next switch that is created without device_id.
+    next_device_id = 0
 
     def __init__(
         self,
@@ -501,13 +525,15 @@ class P4Switch(Switch):
         enable_debugger: bool = False,
         **kwargs,
     ):
-        # Assign the device_id automatically
-        if not device_id:
+        # Each switch needs an ID of its own: the DPID and the nanomsg socket
+        # are derived from it.
+        if device_id:
             self.device_id = device_id
-            P4Switch.device_id = max(P4Switch.device_id, device_id)
+            P4Switch.next_device_id = max(P4Switch.next_device_id, device_id + 1)
         else:
-            self.device_id = P4Switch.device_id
-            P4Switch.device_id += 1
+            # Assign the device_id automatically
+            self.device_id = P4Switch.next_device_id
+            P4Switch.next_device_id += 1
 
         dpid = dpidToStr(self.device_id)
         kwargs.update(dpid=dpid)
@@ -595,6 +621,41 @@ class P4Switch(Switch):
         self.cmd("wait")
         self.deleteIntfs()
 
+    def runCLI(self, commands: str = "", commands_file: str = "") -> str:
+        """Run commands of the runtime CLI (simple_switch_CLI) on this switch.
+
+        Use it after the switch has been started, e.g. to add table entries.
+
+        :param commands: Commands for the CLI, separated by newlines.
+        :type commands: str
+        :param commands_file: Path of a file with one command per line.
+        :type commands_file: str
+        :return: The output of the CLI.
+        :rtype: str
+        """
+        if commands_file:
+            with open(commands_file, encoding="utf-8") as f:
+                commands = "\n".join((commands, f.read()))
+        # The CLI repeats the last command when it reads an empty line.
+        commands = "".join(
+            line.strip() + "\n" for line in commands.splitlines() if line.strip()
+        )
+        ret = subprocess.run(
+            ["simple_switch_CLI", "--thrift-port", str(self.thrift_port)],
+            input=commands,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            encoding="utf-8",
+            check=False,
+        )
+        if ret.returncode != 0 or "Error" in ret.stdout or "Invalid" in ret.stdout:
+            error(
+                "Failed to run CLI commands on P4 switch {}:\n{}\n".format(
+                    self.name, ret.stdout
+                )
+            )
+        return ret.stdout
+
     def attach(self, intf):
         "Connect a data port"
         assert 0
@@ -677,7 +738,6 @@ class P4RuntimeSwitch(P4Switch):
         if self.nanomsg:
             args.extend(["--nanolog", self.nanomsg])
         args.extend(["--device-id", str(self.device_id)])
-        P4Switch.device_id += 1
         if self.json_path:
             args.append(self.json_path)
         else:

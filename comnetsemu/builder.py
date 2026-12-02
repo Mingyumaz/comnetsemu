@@ -107,7 +107,7 @@ class P4Builder:
 
     def clean(self):
         """Remove build directory."""
-        info("Remove build output directory: {self.out_dir_path.as_posix()}\n")
+        info(f"Remove build output directory: {self.out_dir_path.as_posix()}\n")
         shutil.rmtree(self.out_dir_path.as_posix())
 
 
