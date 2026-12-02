@@ -1,3 +1,5 @@
-myst-parser>=0.17.0,<=0.18.0
-sphinx-rtd-theme==1.0.0,<=2.0.0
-sphinx>=4.5.0,<=4.6.0
+# On Ubuntu 26.04 these packages are installed with apt by the installer:
+# python3-myst-parser python3-sphinx python3-sphinx-rtd-theme
+myst-parser>=0.17.0
+sphinx-rtd-theme>=1.0.0
+sphinx>=4.5.0

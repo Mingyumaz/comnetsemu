@@ -184,7 +184,9 @@ class APPContainerManager:
         docker_args.update(self.docker_args_default)
         docker_args["name"] = name
         docker_args["image"] = dimage
-        docker_args["cgroup_parent"] = "/docker/{}".format(dhost.dins.id)
+        # Sibling of the DockerHost in the cgroup of this DockerHost.
+        # (cgroup v2 does not allow to nest it below the container of the DockerHost.)
+        docker_args["cgroup_parent"] = dhost.cgroup_parent
         docker_args["command"] = dcmd
         docker_args["network_mode"] = "container:{}".format(dhost.dins.id)
 
@@ -325,7 +327,10 @@ class APPContainerManager:
     @staticmethod
     def _calculate_cpu_percent(stats):
         """Calculate the CPU usage in percent with given stats JSON data"""
-        cpu_count = len(stats["cpu_stats"]["cpu_usage"]["percpu_usage"])
+        # percpu_usage is not reported with cgroup v2.
+        cpu_count = stats["cpu_stats"].get("online_cpus") or len(
+            stats["cpu_stats"]["cpu_usage"].get("percpu_usage", [1])
+        )
         cpu_percent = 0.0
         cpu_delta = float(stats["cpu_stats"]["cpu_usage"]["total_usage"]) - float(
             stats["precpu_stats"]["cpu_usage"]["total_usage"]

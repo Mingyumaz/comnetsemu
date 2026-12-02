@@ -107,7 +107,7 @@ The option 2 is **only** for users who want to install it on their own customize
 
 As described above, installation on user's custom VM or directly on the host OS has several disadvantages.
 It is not convenient to manage the test environment compared to the option 1.
-For this option, it is recommended to install Ubuntu **20.04 LTS** **freshly**
+For this option, it is recommended to install Ubuntu **26.04 LTS** **freshly**
 inside the VM or as the host OS to avoid potential package conflicts.
 Currently, this option is not well-tested compared to the option 1.
 
@@ -116,7 +116,7 @@ Currently, this option is not well-tested compared to the option 1.
 ```bash
 $ sudo apt update
 $ sudo apt upgrade
-$ sudo apt install git iperf iperf3 make pkg-config python3 python3-dev python3-pip sudo
+$ sudo apt install ansible git make python3 python3-pip sudo
 ```
 
 - Install ComNetsEmu with all dependencies:
@@ -124,6 +124,20 @@ $ sudo apt install git iperf iperf3 make pkg-config python3 python3-dev python3-
 ```bash
 $ cd $TOP_DIR/comnetsemu/util
 $ bash ./install.sh -a
+```
+
+Run the installer as a regular user with sudo permissions, not as root.
+
+This option also works in a WSL2 distribution of Ubuntu 26.04 with systemd enabled
+(`systemd=true` in the `[boot]` section of `/etc/wsl.conf`, the default of new installations).
+The unit tests and the examples run by `make test-examples` pass there.
+
+- Check the installation:
+
+```bash
+$ cd $TOP_DIR/comnetsemu
+$ sudo make test
+$ sudo make test-examples
 ```
 
 ## Option 3: Download the pre-built VM image

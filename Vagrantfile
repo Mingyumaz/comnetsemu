@@ -14,11 +14,11 @@ RAM = 4096
 
 # Bento: Packer templates for building minimal Vagrant baseboxes
 # The bento/ubuntu-XX.XX is a small image of about 500 MB, fast to download
-BOX = "bento/ubuntu-20.04"
-VM_NAME = "ubuntu-20.04-comnetsemu"
+BOX = "bento/ubuntu-26.04"
+VM_NAME = "ubuntu-26.04-comnetsemu"
 
-# When using libvirt as the provider, use this box, bento boxes do not support libvirt.
-BOX_LIBVIRT = "generic/ubuntu2004"
+# When using libvirt as the provider, use this box. The bento box of this release also supports libvirt.
+BOX_LIBVIRT = "bento/ubuntu-26.04"
 
 ######################
 #  Provision Script  #

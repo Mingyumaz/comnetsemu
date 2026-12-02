@@ -89,7 +89,7 @@ Check the [Roadmap](./doc/roadmap.md) for planed and WIP features.
 
 ## Installation
 
-**Currently, only the latest Ubuntu 20.04 LTS is supported.**
+**Currently, only Ubuntu 26.04 LTS is supported.**
 **Supporting multiple Linux distributions and versions is not the goal of this project.**
 
 It is highly recommended to run ComNetsEmu **inside** a virtual machine (VM).
@@ -98,9 +98,10 @@ ComNetsEmu also uses privileged Docker containers by default.
 It's also safer to play it inside a VM.
 ComNetsEmu's [installation script](./util/install.sh) is a wrapper of 
 an Ansible [playbook](./util/playbooks/install_comnetsemu.yml).
-This playbook uses Mininet's install script to install Mininet natively from source.
-As described in Mininet's doc, the install script is a bit **intrusive** and may possible **damage** your OS
-and/or home directory.
+This playbook installs Mininet natively from source and installs the Python packages of Mininet
+and ComNetsEmu into the system Python (`pip --break-system-packages`), because the emulator runs as root.
+It also adds the package repository of p4lang. The installation is therefore a bit **intrusive**
+for a machine that is used for other work.
 ComNetsEmu runs smoothly in a VM with 2 vCPUs and 2GB RAM. (Host Physical CPU: Intel i7-7600U @ 2.80GHz).
 Some more complex applications require more resources.
 For example, the YOLO object detection application requires a minimum of 5GB of memory.
@@ -156,7 +157,7 @@ for additional installation options.
 
 ComNetsEmu's installer can only upgrade when ComNetsEmu's
 underlying Linux distribution is **not changed/upgraded**.
-For example, you can use this upgrade function when Ubuntu 20.04 LTS is used as the base VM.
+For example, you can use this upgrade function when Ubuntu 26.04 LTS is used as the base VM.
 When the base VM is upgraded to the next LTS version, 
 the upgrade function is not guaranteed to work since many packages are upgraded.
 Therefore, it's suggested to `vagrant destroy` and `vagrant up` again

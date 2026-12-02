@@ -2,7 +2,7 @@
 # About: Default image for development, tests and basic examples.
 #
 
-FROM ubuntu:20.04
+FROM ubuntu:26.04
 
 # * Must-Installed packages to use this image for a DockerHost instance:
 #

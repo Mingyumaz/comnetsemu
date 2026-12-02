@@ -2,8 +2,6 @@
 
 """Setuptools Configuration"""
 
-import codecs
-
 from setuptools import setup, find_packages
 from os.path import join
 
@@ -13,7 +11,7 @@ scripts = [join("bin", filename) for filename in ["ce"]]
 modname = distname = "comnetsemu"
 
 long_description = ""
-with codecs.open("./README.md", encoding="utf-8") as readme_md:
+with open("./README.md", encoding="utf-8") as readme_md:
     long_description = readme_md.read()
 
 setup(
@@ -29,31 +27,33 @@ setup(
         #   3 - Alpha
         #   4 - Beta
         #   5 - Production/Stable
-        "Programming Language :: Python:: 3.8",
+        "Programming Language :: Python :: 3",
         "Development Status :: 4 - Beta",
         "Intended Audience :: Developers",
         "Topic :: System :: Emulators",
         "Natural Language :: English",
-        "License :: MIT License",
+        "License :: OSI Approved :: MIT License",
     ],
     keywords="networking emulator SDN NFV Docker",
-    python_requires=">=3.8",
+    python_requires=">=3.12",
     # MARK: MINIMAL requirements
+    # Only lower bounds: on Ubuntu 26.04 these packages come from apt
+    # (python3-docker, python3-networkx, ...) and pip must accept them as they are.
+    # Ryu is not listed any more: it does not run on the Python of Ubuntu 26.04
+    # and is only needed by some applications in ./app, not by the emulator.
     install_requires=[
-        "docker>=4.1.0,<5.0.0",
-        "networkx>=2.4,<3.0",
-        "psutil>=5.5.0,<6.0.0",
-        "pyroute2>=0.5.9,<0.6.0",
-        "requests>=2.22.0,< 3.0.0",
-        "ryu>=4.30,<5.0",
-        "setuptools>=45.2.0,<46.0.0",
+        "docker>=4.1.0",
+        "networkx>=2.4",
+        "psutil>=5.5.0",
+        "pyroute2>=0.5.9",
+        "requests>=2.22.0",
         # Mininet is installed FROM SOURCE CODE because:
         # - The version in Ubuntu's repo is too old
         # - It's not fully available on PyPi (The searchable package on PyPi
         #   does not work out-of-box yet. Check: https://github.com/mininet/mininet/pull/970)
         # - Mininet needs to be patched when some features of ComNetsEmu can
         #   not be implemented without modifying the source code of Mininet
-        "mininet>=2.3.0d6",
+        "mininet>=2.3.0.dev6",
     ],
     scripts=scripts,
 )

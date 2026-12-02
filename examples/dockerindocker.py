@@ -92,9 +92,11 @@ def testDockerInDocker(n):
     # Mark: CPU percent = cpu_quota / cpu_period. The default CPU period is
     # 100ms = 100000 us
     for i, h in enumerate(hosts):
-        h.dins.update(cpu_quota=int(50000 / n))
-        h.dins.update(
-            mem_limit=10 * (1024**2), memswap_limit=10 * (1024**2)
+        # The limits are set on the cgroup shared by the DockerHost and all
+        # APP containers deployed on it. h.dins.update() would only limit the
+        # container of the DockerHost itself.
+        h.updateResources(
+            cpu_quota=int(50000 / n), mem_limit=10 * (1024**2)
         )  # in bytes
         c = mgr.addContainer(
             "stress_app_%s" % (i + 1),

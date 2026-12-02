@@ -7,6 +7,7 @@
 This module contains utility/helper functions for ComNetsEmu.
 """
 
+import os
 import re
 import psutil
 
@@ -57,3 +58,49 @@ def dpidToStr(id: int):
     if len(strDpid) < 16:
         return "0" * (16 - len(strDpid)) + strDpid
     return strDpid
+
+
+CGROUP_ROOT = "/sys/fs/cgroup"
+
+
+def dockerCgroupParent(dclient, name: str) -> str:
+    """Get the name of the parent cgroup for a DockerHost and its APP containers.
+
+    Each DockerHost gets a cgroup of its own. The DockerHost container and all
+    APP containers deployed on it are created inside this cgroup, so resource
+    limits set on this cgroup apply to all of them together.
+
+    The format depends on the cgroup driver of the Docker daemon: the systemd
+    driver (default on Ubuntu with cgroup v2) only accepts slice names.
+
+    :param dclient: Docker client created by docker.from_env()
+    :param name: Name of the DockerHost.
+    :type name: str
+    :return: The value for the cgroup_parent argument of Docker.
+    :rtype: str
+    """
+    # "-" is the hierarchy separator in the names of systemd slices.
+    safe_name = re.sub(r"[^A-Za-z0-9_]", "_", name)
+    driver = dclient.info().get("CgroupDriver", "cgroupfs")
+    if driver == "systemd":
+        return f"comnetsemu-{safe_name}.slice"
+    return f"/comnetsemu/{safe_name}"
+
+
+def cgroupPathOfPid(pid: int) -> str:
+    """Get the path of the cgroup (v2) of the given process in the cgroup file system.
+
+    :param pid: PID of the process.
+    :type pid: int
+    :return: Absolute path of the cgroup directory.
+    :rtype: str
+    """
+    with open(f"/proc/{pid}/cgroup", encoding="utf-8") as f:
+        for line in f:
+            # cgroup v2 entry: 0::/path
+            if line.startswith("0::"):
+                return os.path.join(CGROUP_ROOT, line.strip()[3:].lstrip("/"))
+    raise RuntimeError(
+        f"Can not find the cgroup v2 entry of the process {pid}. "
+        "ComNetsEmu requires the unified cgroup hierarchy (cgroup v2)."
+    )

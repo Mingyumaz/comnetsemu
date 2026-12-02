@@ -1,6 +1,8 @@
 #
 # About: Install ComNetsEmu and ALL dependencies using Ansible
 #
+# Tested on Ubuntu 26.04 LTS.
+#
 
 ---
 - name: Install ComNetsEmu
@@ -13,11 +15,30 @@
     # Use relative path
     TOP_DIR: "../../../"
 
-    # Unreleased version 2.3.1b1
-    # This Mininet version is needed because it replace all git URLs to https!
-    MININET_VER: "aa0176fce6fb718a03474f8719261b07b670d30d"
+    # The Ubuntu release this playbook is written for.
+    # It selects the repository with the compiled P4 packages.
+    UBUNTU_VER: "26.04"
+
+    # Mininet 2.3.1b4 with the fixes merged until 2025.
+    # A commit is pinned because the patch in ./patch/mininet must apply.
+    MININET_VER: "6eb8973c0bfd13c25c244a3871130c5e36b5fbd7"
+
+    # Mininet and ComNetsEmu must be importable by root (the emulator runs with sudo),
+    # so they are installed into the system Python. Since PEP 668 pip refuses this
+    # without the first option. All their dependencies are installed with apt before,
+    # so pip does not replace any package managed by apt.
+    PIP_ARGS: "--break-system-packages --root-user-action=ignore"
+
+    P4_REPO_URL: "https://download.opensuse.org/repositories/home:/p4lang/xUbuntu_{{ UBUNTU_VER }}"
 
   tasks:
+
+  - name: Check the Ubuntu release
+    assert:
+      that:
+        - ansible_distribution == "Ubuntu"
+        - ansible_distribution_version == UBUNTU_VER
+      fail_msg: "This playbook only supports Ubuntu {{ UBUNTU_VER }} LTS."
 
   - name: Update apt-get repo and cache
     become: true
@@ -27,7 +48,7 @@
     file:
       path: "{{ item }}"
       state: directory
-    with_items: 
+    with_items:
     - "{{ TOP_DIR }}/comnetsemu_dependencies"
 
   - name: Find deprecated/unused directories and files created by the older ComNetsEmu installer
@@ -50,6 +71,35 @@
 
   ### Install Mininet
   # ----------------------------------------------------------------------------
+  # The install.sh of Mininet is not used any more: it asks for packages that
+  # do not exist on Ubuntu 26.04 (pep8) and does not stop when a step fails.
+  - name: Install the build tools and the dependencies of Mininet
+    become: true
+    apt:
+      name:
+        - build-essential
+        - ethtool
+        - git
+        - help2man
+        - iperf
+        - iperf3
+        - iproute2
+        - iputils-ping
+        - net-tools
+        - openssh-client
+        - openvswitch-switch
+        - openvswitch-testcontroller
+        - patch
+        - psmisc
+        - python3-pexpect
+        - python3-pip
+        - python3-setuptools
+        - python3-tk
+        - socat
+        - telnet
+        - xterm
+      state: latest
+
   - name: Clone Mininet repo
     git:
       repo: https://github.com/mininet/mininet
@@ -63,38 +113,73 @@
       src: "{{ TOP_DIR }}/comnetsemu/patch/mininet/util.py.patch"
       dest: "{{ TOP_DIR }}/comnetsemu_dependencies/mininet/mininet/util.py"
 
-  - name: Remove installed openflow directory to force re-install
-    file:
-      path: "{{ TOP_DIR }}/comnetsemu_dependencies/openflow"
-      state: absent
-
-  - name: Install Mininet and its minimal dependencies
-    shell: PYTHON=python3 ./install.sh -nfvw
+  - name: Build mnexec and the man pages of Mininet
+    shell: make mnexec man PYTHON=python3
     args:
-      chdir: "{{ TOP_DIR }}/comnetsemu_dependencies/mininet/util"
+      chdir: "{{ TOP_DIR }}/comnetsemu_dependencies/mininet"
+
+  - name: Install mnexec and the man pages of Mininet
+    become: true
+    shell: make install-mnexec install-manpages PYTHON=python3
+    args:
+      chdir: "{{ TOP_DIR }}/comnetsemu_dependencies/mininet"
+
+  # ISSUE: Mininet now requires root privilege
+  - name: Install the Mininet Python package
+    become: true
+    shell: python3 -m pip install {{ PIP_ARGS }} .
+    args:
+      chdir: "{{ TOP_DIR }}/comnetsemu_dependencies/mininet"
+
+  # The reference controller of OpenFlow ("controller", used by mininet.node.Controller)
+  # is not built any more. The test controller of Open vSwitch takes the same
+  # arguments and is used in its place by many examples.
+  - name: Check if the command controller is available
+    shell: command -v controller
+    register: controller_cmd
+    changed_when: false
+    failed_when: false
+
+  - name: Provide the command controller with the test controller of Open vSwitch
+    become: true
+    file:
+      src: /usr/bin/ovs-testcontroller
+      dest: /usr/local/bin/controller
+      state: link
+    when: controller_cmd.rc != 0
   # ----------------------------------------------------------------------------
 
   ### Install open source P4 development tools
   # MARK: Now release (pre-compiled) deb packages are installed.
   #       Check if install directly from source code is needed for ComNetsEmu's use cases.
   # ----------------------------------------------------------------------------
-  - name: Add repository with compiled P4 packages
+  - name: Create the directory for apt keys
     become: true
-    apt_repository:
-      repo: "deb http://download.opensuse.org/repositories/home:/p4lang/xUbuntu_20.04/ /"
-      state: present
-      update_cache: no
+    file:
+      path: /etc/apt/keyrings
+      state: directory
+      mode: "0755"
 
   - name: Add apt key of the repository with P4 packages
     become: true
-    apt_key:
-      url: "http://download.opensuse.org/repositories/home:/p4lang/xUbuntu_20.04/Release.key"
-      state: present
+    get_url:
+      url: "{{ P4_REPO_URL }}/Release.key"
+      dest: /etc/apt/keyrings/p4lang.asc
+      mode: "0644"
+
+  - name: Add repository with compiled P4 packages
+    become: true
+    copy:
+      dest: /etc/apt/sources.list.d/p4lang.list
+      mode: "0644"
+      content: |
+        deb [signed-by=/etc/apt/keyrings/p4lang.asc] {{ P4_REPO_URL }}/ /
 
   - name: Update apt-get repo and cache
     become: true
     apt: update_cache=yes force_apt_get=yes
 
+  # p4lang-pi also installs the Python modules of P4Runtime (p4.v1, p4.config.v1).
   - name: Install P4 deb packages
     become: true
     apt:
@@ -103,44 +188,43 @@
         - p4lang-p4c
         - p4lang-pi
         - python3-grpcio
-        - python3-ipaddr
-        - python3-pip
+        - python3-protobuf
         - python3-psutil
         - python3-scapy
       state: latest
 
-  # ISSUE: Mininet now requires root privilege
-  - name: Install P4Runtime Python library
-    become: true
-    pip:
-      name: p4runtime == 1.3.0
-      executable: pip3
-
   # ----------------------------------------------------------------------------
 
+  # MARK: python3-ryu does not exist any more: Ryu does not run on the Python of this release.
   - name: Install all deb packages required by ComNetsEmu from the official Ubuntu repo
     become: true
     apt:
       name:
         - docker.io
-        - linux-headers-{{ ansible_kernel }}
         - python3-docker
         - python3-libtmux
         - python3-networkx
-        - python3-pip
         - python3-pyroute2
         - python3-requests
-        - python3-ryu
         - rt-tests
         - stress-ng
         - tmux
         - wireguard
       state: latest
 
+  - name: Start and enable services
+    become: true
+    systemd:
+      name: "{{ item }}"
+      state: started
+      enabled: yes
+    loop:
+      - docker
+
   # ISSUE: Mininet now requires root privilege
   - name: Install the ComNetsEmu Python package
     become: true
-    shell: pip3 install .
+    shell: python3 -m pip install {{ PIP_ARGS }} .
     args:
       chdir: "{{ TOP_DIR }}/comnetsemu"
 
@@ -166,18 +250,10 @@
       state: latest
 
   - name: Install packages required to build HTML documentation of ComNetsEmu
-    # Pip must be used here since many required packages are not currently in Ubuntu's repo.
-    pip:
-      requirements: ./requirements.txt
-      chdir: "{{ TOP_DIR }}/comnetsemu/doc"
-      executable: pip3
-      extra_args: --user
-
-  - name: Start and enable services
     become: true
-    systemd:
-      name: "{{ item }}"
-      state: started
-      enabled: yes
-    loop:
-      - docker
+    apt:
+      name:
+        - python3-myst-parser
+        - python3-sphinx
+        - python3-sphinx-rtd-theme
+      state: latest

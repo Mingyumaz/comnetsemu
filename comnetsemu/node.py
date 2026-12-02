@@ -24,7 +24,12 @@ import docker
 
 from comnetsemu.exceptions import InvalidDockerArgs
 from comnetsemu.log import debug, error, info, warn, output
-from comnetsemu.util import checkListeningOnPort, dpidToStr
+from comnetsemu.util import (
+    cgroupPathOfPid,
+    checkListeningOnPort,
+    dockerCgroupParent,
+    dpidToStr,
+)
 
 from mininet.moduledeps import pathCheck
 from mininet.node import Host, Switch
@@ -71,7 +76,9 @@ class DockerHost(Host):
         docker_args: dict = None,
         dcmd: str = None,
         ishell: str = "bash",
-        ishell_args: str = "--norc -is",
+        # --noediting (as in Mininet): without it, the readline of newer bash versions
+        # puts control sequences (bracketed paste) into the output of commands.
+        ishell_args: str = "--norc --noediting -is",
         **kwargs,
     ):
         self.name = name
@@ -91,7 +98,7 @@ class DockerHost(Host):
 
         # Override the essential parameters
         for key in self.docker_args_default:
-            if key in docker_args:
+            if key in self.docker_args:
                 error(
                     f"Given argument: {key} is invalid. This key is reserved for internal usages."
                 )
@@ -101,6 +108,11 @@ class DockerHost(Host):
         self.docker_args["name"] = self.name
         self.docker_args["command"] = self.dcmd
         self.docker_args["image"] = self.dimage
+        # The DockerHost and its APP containers share one parent cgroup.
+        self.docker_args.setdefault(
+            "cgroup_parent", dockerCgroupParent(self.dclient, self.name)
+        )
+        self.cgroup_parent = self.docker_args["cgroup_parent"]
 
         # FIXME(Zuo): Remove this in v1.0
         # Legacy arguments given in kwargs
@@ -275,6 +287,46 @@ class DockerHost(Host):
             )
             if self.shell:
                 self.shell = None
+
+    def cgroupPath(self) -> str:
+        """Get the path of the parent cgroup shared by this DockerHost and its APP containers.
+
+        :return: Absolute path of the cgroup directory.
+        :rtype: str
+        """
+        self.dins.reload()
+        return os.path.dirname(cgroupPathOfPid(self.dins.attrs["State"]["Pid"]))
+
+    def updateResources(
+        self, cpu_quota: int = None, cpu_period: int = 100000, mem_limit: int = None
+    ):
+        """Update the resource limits of this DockerHost together with all APP containers deployed on it.
+
+        The limits are set on the parent cgroup of the DockerHost. Limits given
+        in docker_args, or set with dins.update(), only apply to the container
+        of the DockerHost itself.
+
+        :param cpu_quota: CPU time in microseconds per cpu_period. -1 removes the limit.
+        :type cpu_quota: int
+        :param cpu_period: Length of the CPU period in microseconds.
+        :type cpu_period: int
+        :param mem_limit: Memory limit in bytes. -1 removes the limit.
+        :type mem_limit: int
+        """
+        path = self.cgroupPath()
+        if cpu_quota is not None:
+            quota = "max" if cpu_quota < 0 else str(cpu_quota)
+            with open(os.path.join(path, "cpu.max"), "w", encoding="utf-8") as f:
+                f.write(f"{quota} {cpu_period}")
+        if mem_limit is not None:
+            limit = "max" if mem_limit < 0 else str(mem_limit)
+            with open(os.path.join(path, "memory.max"), "w", encoding="utf-8") as f:
+                f.write(limit)
+            # Do not let the group escape the limit through swap.
+            swap = os.path.join(path, "memory.swap.max")
+            if os.path.exists(swap):
+                with open(swap, "w", encoding="utf-8") as f:
+                    f.write("max" if mem_limit < 0 else "0")
 
     def _is_container_running(self):
         """Verify if container is alive"""
