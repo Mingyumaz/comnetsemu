@@ -6,6 +6,20 @@ ComNetsEmu
 *A virtual emulator/testbed designed for the book:
 [Computing in Communication Networks: From Theory to Practice](https://www.amazon.com/Computing-Communication-Networks-Theory-Practice-ebook/dp/B088ZS597R)*
 
+> [!IMPORTANT]
+> **About this fork (updated 2026-12).** This is a fork of
+> [stevelorenz/comnetsemu](https://github.com/stevelorenz/comnetsemu) that adds **P4 support** and is ported to
+> **Ubuntu 26.04**. Ubuntu 20.04 is no longer supported. The rest of this README is the one of the original project.
+>
+> - Nodes for BMv2 switches: `P4Switch`, `P4RuntimeSwitch` and `P4DockerHost`. They are based on the work of Zuo Xiang
+>   that is not part of the master branch of the original project.
+> - [P4 examples](./examples/p4/): single_switch, basic, calculator and ip-routing.
+> - [T4P4S example](./examples/t4p4s/README.md): a switch that T4P4S generates from a P4 program for DPDK.
+> - Not ported: the applications in [app](./app/) that need a Ryu controller. The Vagrant setup is not tested.
+>
+> [CHANGELOG](./CHANGELOG.md) lists all changes. The online API documentation that is linked below belongs to the
+> original project and does not describe them.
+
 This project has a online [Github page](https://stevelorenz.github.io/comnetsemu/) for Python API documentation and other useful documentation.
 Please check it when you develop or use ComNetsEmu's Python APIs. 
 
