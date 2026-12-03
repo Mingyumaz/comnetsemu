@@ -1,19 +1,11 @@
 name: ComNetsEmu CI
 
+# The CI only runs when it is started manually (Actions -> Run workflow).
+# The job below is still the one for Ubuntu 20.04 and has not been ported to
+# Ubuntu 26.04, which the installer targets now. Enable the triggers for push,
+# pull_request and schedule again when the job is ported.
 on:
-  push:
-    branches:
-      - master
-      - dev
-      - dev-zuo
-  pull_request:
-    branches:
-      - master
-      - dev
-
-  schedule:
-    # Run CI at 00:00 on every Monday
-    - cron: '0 0 * * MON'
+  workflow_dispatch:
 
 jobs:
   test:

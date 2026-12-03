@@ -5,9 +5,12 @@ CHANGELOG is added until Beta v0.1.5, notable changes after this version MUST be
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 And this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v0.4.0 - 2026-12-03
 
 ### Changed
+
+-   The CI workflow only runs when it is started manually. Its job is not ported to Ubuntu 26.04 yet.
+-   `comnetsemu.tool` is replaced by `comnetsemu.util`. Mininet is patched directly instead of overrides.py.
 
 -   The installer targets Ubuntu 26.04 LTS (Python 3.14, Docker 29, cgroup v2). Ubuntu 20.04 is no longer supported.
 -   Mininet is updated to 2.3.1b4 and is built by the playbook itself. The install.sh of Mininet is not used any more.
@@ -29,6 +32,8 @@ And this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+-   The nodes `P4Switch`, `P4RuntimeSwitch` and `P4DockerHost` for BMv2 switches and the example p4/single_switch.
+-   The example t4p4s: a switch that T4P4S generates from a P4 program for DPDK runs inside a DockerHost.
 -   `P4Switch.runCLI()` to run commands of simple_switch_CLI, e.g. from a file with table entries.
 -   `P4DockerHost.setStaticRoute()` for a route through a gateway that does not answer ARP.
 
