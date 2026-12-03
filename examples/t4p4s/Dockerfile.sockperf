@@ -1,0 +1,20 @@
+#
+# About: Client and server of the latency test (sockperf).
+#
+
+FROM ubuntu:26.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+	apt-get install -y --no-install-recommends \
+	bash \
+	ethtool \
+	iproute2 \
+	iputils-ping \
+	net-tools \
+	sockperf \
+	tcpdump && \
+	rm -rf /var/lib/apt/lists/*
+
+CMD ["bash"]

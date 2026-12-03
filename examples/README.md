@@ -34,6 +34,12 @@ Check the Docstring in ./dockerhost_manage_appcontainer.py for details.
 A basic example of running [DPDK](https://www.dpdk.org/) application inside Docker container and deploying it on ComNetsEmu.
 Check the [doc](./dpdk/README.md) in the subdirectory for details.
 
+#### T4P4S
+
+Run a software switch that [T4P4S](https://github.com/P4ELTE/t4p4s) generates from a P4 program for DPDK inside a
+Docker host and send traffic through it.
+Check the [doc](./t4p4s/README.md) in the subdirectory for details.
+
 #### mininet_demystify
 
 Demystify technologies used in Mininet for lightweight network emulation.
