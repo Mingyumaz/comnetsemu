@@ -58,6 +58,21 @@ jobs:
         run: |
           sudo make test-quick
 
+      - name: Check the kernel modules for traffic control
+        run: |
+          # The examples use TCLink (bandwidth and delay), which needs the
+          # qdiscs htb and netem. The kernel of the runner has part of its
+          # modules in a second package.
+          if ! modinfo sch_htb sch_netem >/dev/null; then
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -q -y "linux-modules-extra-$(uname -r)"
+          fi
+          modinfo -F filename sch_htb sch_netem
+
+      - name: Run examples
+        run: |
+          # The basic examples of the emulator and the P4 examples, without the CLI.
+          sudo make test-examples
+
       # Thanks to Baldomo (https://github.com/Baldomo)
       # Github pages actions are copied/modified from his contribution
       - name: Build HTML docs
