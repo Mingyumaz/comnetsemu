@@ -42,6 +42,8 @@ And this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -   `P4DockerHost.setStaticRoute()` for a route through a gateway that does not answer ARP.
 -   The example p4/p4runtime: a small P4Runtime controller sends the pipeline to a P4RuntimeSwitch and inserts and
 	reads back table entries over gRPC. It is part of `make test-examples`.
+-   `P4RuntimeSwitch` has the parameter `grpc_ip` for the address that the gRPC server listens on. The default is
+	still 0.0.0.0; the example p4/p4runtime uses 127.0.0.1.
 
 ### Fixed
 

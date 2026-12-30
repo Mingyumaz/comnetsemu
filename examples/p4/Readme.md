@@ -79,7 +79,8 @@ Things to know:
 - **Thrift ports.** Every switch needs its own `thrift_port`. To talk to a running switch:
   `simple_switch_CLI --thrift-port 9081`.
 - **P4Runtime.** A `P4RuntimeSwitch` also needs its own `grpc_port`. The [p4runtime](./p4runtime)
-  example shows a controller for it.
+  example shows a controller for it. The gRPC server has no authentication and listens on all
+  addresses by default; `grpc_ip="127.0.0.1"` limits it to controllers on the same machine.
 - **ARP.** The P4 programs here do not answer ARP requests. `autoStaticArp=True` gives the hosts
   the MAC addresses of each other, and `setStaticRoute` sets the MAC address of the gateway.
 - **Hosts are Docker containers.** They keep their default route to the Docker bridge (`eth0`);

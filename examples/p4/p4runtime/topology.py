@@ -115,6 +115,9 @@ def run_test_topo(p4info_path: str, json_path: str) -> bool:
             json_path=json_path,
             thrift_port=9090,
             grpc_port=GRPC_PORT,
+            # The controller runs on this machine. The gRPC server has no
+            # authentication, so do not open it to the network.
+            grpc_ip="127.0.0.1",
             device_id=DEVICE_ID,
         )
 

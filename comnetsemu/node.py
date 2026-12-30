@@ -27,6 +27,7 @@ from comnetsemu.exceptions import InvalidDockerArgs
 from comnetsemu.log import debug, error, info, warn, output
 from comnetsemu.util import (
     cgroupPathOfPid,
+    checkListeningOnIPPort,
     checkListeningOnPort,
     dockerCgroupParent,
     dpidToStr,
@@ -684,8 +685,12 @@ class P4RuntimeSwitch(P4Switch):
     :type json_path: str
     :param thrift_port: Port of the Thrift server
     :type thrift_port: int
-    :param grpc_port: Port of the P4Rutime gRPC server
+    :param grpc_port: Port of the P4Runtime gRPC server
     :type grpc_port: int
+    :param grpc_ip: Address that the P4Runtime gRPC server listens on. The server has no authentication:
+        the default 0.0.0.0 lets every host that reaches this machine control the switch. Use 127.0.0.1
+        for a controller that runs on this machine.
+    :type grpc_ip: str
     :param sw_path: Switch binary to execute. Must be available in system $PATH.
     :type sw_path: str
     :param log_file: The path of the logging file
@@ -707,10 +712,12 @@ class P4RuntimeSwitch(P4Switch):
         thrift_port: int,
         grpc_port: int,
         sw_path: str = "simple_switch_grpc",
+        grpc_ip: str = "0.0.0.0",
         **kwargs,
     ):
         self.grpc_port = grpc_port
-        if checkListeningOnPort(grpc_port):
+        self.grpc_ip = grpc_ip
+        if self.grpcAddrInUse():
             raise ConnectionRefusedError(
                 f"Switch {name} cannot bind gRPC port {grpc_port} because the port is already used."
             )
@@ -719,11 +726,22 @@ class P4RuntimeSwitch(P4Switch):
             name, json_path, thrift_port, sw_path=sw_path, **kwargs
         )
 
+    def grpcAddrInUse(self) -> bool:
+        """Check if a server listens on the gRPC port, on an address that
+        overlaps with grpc_ip: the same address or all addresses."""
+        wildcards = ("0.0.0.0", "::")
+        if self.grpc_ip in wildcards:
+            return checkListeningOnPort(self.grpc_port)
+        return any(
+            checkListeningOnIPPort(ip, self.grpc_port)
+            for ip in (self.grpc_ip,) + wildcards
+        )
+
     def check_switch_started(self, pid):
         for _ in range(P4_SWITCH_START_TIMEOUT * 2):
             if not os.path.exists(os.path.join("/proc", str(pid))):
                 return False
-            if checkListeningOnPort(self.grpc_port):
+            if self.grpcAddrInUse():
                 return True
             sleep(0.5)
 
@@ -749,7 +767,9 @@ class P4RuntimeSwitch(P4Switch):
         if self.thrift_port:
             args.append("--thrift-port " + str(self.thrift_port))
         if self.grpc_port:
-            args.append("-- --grpc-server-addr 0.0.0.0:" + str(self.grpc_port))
+            args.append(
+                "-- --grpc-server-addr {}:{}".format(self.grpc_ip, self.grpc_port)
+            )
         cmd = " ".join(args)
         info(cmd + "\n")
 
