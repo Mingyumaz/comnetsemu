@@ -9,8 +9,8 @@ Topo: Chain topology  h1     h2     h3         hn
 Tests:
 - Ping test between internal container between head (h1) and tail (hn).
 - Resource limitation test for head and tail hosts: The CPU and memory
-  limitation of Dockerhost are configured to (50/n)% and 10MB. The internal
-  containers try to use 100% and 300MB RAM by execute stree-ng. The actual
+  limitation of Dockerhost are configured to (50/n)% and 64MB. The internal
+  containers try to use 100% and 300MB RAM by execute stress-ng. The actual
   resource usages are monitored and reported.
 """
 
@@ -29,6 +29,12 @@ from mininet.link import TCLink
 # one CPU. The first CPU is numbered 0. A valid value might be 1,3 (to use the
 # second and fourth CPU).
 CPU_SETS = "0"
+
+# Memory limit of each Docker host with its internal containers, in MB.
+# stress-ng lets the kernel stop its memory worker at the limit and starts a
+# new one. With a limit of only a few MB above what the other processes need,
+# the kernel sometimes stops the whole container instead.
+MEM_LIMIT_MB = 64
 
 
 def testDockerInDocker(n):
@@ -85,7 +91,10 @@ def testDockerInDocker(n):
         "Update CPU limitation of all Docker hosts (h1-h%s) to %.2f %% \n"
         % (n, 50.0 / n)
     )
-    info("Update Memory limitation of all Docker hosts (h1-h%s) to 10MB\n" % n)
+    info(
+        "Update Memory limitation of all Docker hosts (h1-h%s) to %dMB\n"
+        % (n, MEM_LIMIT_MB)
+    )
     info(
         "Deploy the stress app (100 % CPU and 300M memory) inside all Docker hosts to test the CPU/Memory limitation\n"
     )
@@ -97,7 +106,7 @@ def testDockerInDocker(n):
         # APP containers deployed on it. h.dins.update() would only limit the
         # container of the DockerHost itself.
         h.updateResources(
-            cpu_quota=int(50000 / n), mem_limit=10 * (1024**2)
+            cpu_quota=int(50000 / n), mem_limit=MEM_LIMIT_MB * (1024**2)
         )  # in bytes
         c = mgr.addContainer(
             "stress_app_%s" % (i + 1),
