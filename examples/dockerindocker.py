@@ -15,6 +15,7 @@ Tests:
 """
 
 
+import sys
 import time
 import argparse
 
@@ -111,8 +112,20 @@ def testDockerInDocker(n):
         "Start monitoring resource usage of internal containers"
         "with default sample count: 3 and sample period: 1 sec\n"
     )
+    failed = False
     for c in containers:
         usages = mgr.monResourceStats(c.name)
+        if len(usages) < 3:
+            # The container stopped during the measurement. Show why.
+            failed = True
+            c.dins.reload()
+            state = c.dins.attrs["State"]
+            print(
+                "[ERROR] Container {} is {}: exit code {}, OOMKilled: {}".format(
+                    c.name, state["Status"], state["ExitCode"], state["OOMKilled"]
+                )
+            )
+            print(c.dins.logs(tail=10).decode("utf-8", errors="replace"))
         if usages:
             print(
                 " The average CPU and Memory usage of container:{} is {:.2f}%, {:.2f}MB".format(
@@ -130,6 +143,8 @@ def testDockerInDocker(n):
     info("*** Stopping network\n")
     net.stop()
     mgr.stop()
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
