@@ -5,14 +5,15 @@ CHANGELOG is added until Beta v0.1.5, notable changes after this version MUST be
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 And this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v0.4.0 - 2026-12-03
+## v0.4.0 - 2026-12-31
 
 ### Changed
 
 -   The CI workflow runs on the Ubuntu 26.04 runner of GitHub. It installs ComNetsEmu with the installer, runs the
 	quick unit tests and the examples of `make test-examples` (with the P4 examples) and builds the HTML documentation.
 	It does not start for changes that it does not test (Markdown files outside of doc, app), a new run stops the
-	one before, and the downloaded deb packages are cached.
+	one before (not on master), and the downloaded deb packages are cached. After the examples it prints the
+	containers that are left, the memory and the errors of the kernel log.
 -   `comnetsemu.tool` is replaced by `comnetsemu.util`. Mininet is patched directly instead of overrides.py.
 
 -   The installer targets Ubuntu 26.04 LTS (Python 3.14, Docker 29, cgroup v2). Ubuntu 20.04 is no longer supported.
@@ -39,11 +40,21 @@ And this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -   The example t4p4s: a switch that T4P4S generates from a P4 program for DPDK runs inside a DockerHost.
 -   `P4Switch.runCLI()` to run commands of simple_switch_CLI, e.g. from a file with table entries.
 -   `P4DockerHost.setStaticRoute()` for a route through a gateway that does not answer ARP.
+-   The example p4/p4runtime: a small P4Runtime controller sends the pipeline to a P4RuntimeSwitch and inserts and
+	reads back table entries over gRPC. It is part of `make test-examples`.
 
 ### Fixed
 
 -   Every P4Switch got the device ID 0, so a second switch could not be started.
 -   router.p4 of the ip-routing example only routes IPv4 packets and drops packets whose TTL is used up.
+-   `monResourceStats()` raised a KeyError for a container that had stopped. It now reports the status of the
+	container and returns the samples that it has.
+-   The example dockerindocker.py lost its stress containers at the memory limit, so it measured nothing. The limit
+	is 64MB instead of 10MB, and the Docker hosts and the stress containers get `oom_score_adj` -1000, so that the
+	kernel only stops the memory worker of stress-ng. The example ends with an error if a container stops for
+	another reason or uses more memory than the limit.
+-   The playbook of the installer reads `ansible_facts` instead of the top-level fact variables, which
+	ansible-core 2.24 no longer provides.
 
 ## v0.3.1 - 2022-04-23
 
