@@ -361,7 +361,9 @@ class APPContainerManager:
         :param sample_period: Sleep period for each sample
         :type sample_period: float
 
-        :return: A list of resource usages. Each item is a tuple (cpu_usg, mem_usg)
+        :return: A list of resource usages. Each item is a tuple (cpu_usg, mem_usg).
+            The list is shorter than sample_num, or empty, if the container
+            stops running during the measurement.
         :rtype: list
         :raise ValueError: container is not found
         """
@@ -375,6 +377,15 @@ class APPContainerManager:
         while n < sample_num:
             stats = container.getCurrentStats()
             mem_stats = stats["memory_stats"]
+            if "usage" not in mem_stats:
+                # Docker returns no values for a container that does not run,
+                # for example after the kernel stopped it at its memory limit.
+                container.dins.reload()
+                error(
+                    f"No resource stats for container {name}: "
+                    f"its status is {container.dins.status}.\n"
+                )
+                break
             mem_usg = mem_stats["usage"] / (1024**2)
             cpu_usg = self._calculate_cpu_percent(stats)
             usages.append((cpu_usg, mem_usg))
