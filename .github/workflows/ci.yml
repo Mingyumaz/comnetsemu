@@ -130,7 +130,9 @@ jobs:
           sudo docker ps --all
           free -m
           df -h /
-          sudo dmesg --level=emerg,alert,crit,err | tail -n 40
+          # The memory workers of the example dockerindocker.py are stopped at
+          # their limit several times per second: leave them out.
+          sudo dmesg --level=emerg,alert,crit,err | grep -v 'stress-ng-vm' | tail -n 40 || true
 
       - name: Build HTML docs
         run: |
