@@ -31,11 +31,17 @@ from mininet.link import TCLink
 CPU_SETS = "0"
 
 # Memory limit of each Docker host with its internal containers, in MB.
-# The kernel enforces it by stopping a process of the group. Usually this is
-# the memory worker of stress-ng, which stress-ng then starts again, but now
-# and then the kernel stops the whole container. Both show that the limit
-# works. The lower the limit, the more often the whole container is stopped.
+# The kernel enforces it by stopping a process of the group. This should be
+# the memory worker of stress-ng, which stress-ng then starts again.
 MEM_LIMIT_MB = 64
+
+# The memory of a worker that was just stopped still counts for a moment. If
+# the limit is hit again in that moment, the kernel stops the largest process
+# that is left: the main process of stress-ng, and with it the container. With
+# this value the kernel never selects the processes of the Docker host and of
+# the stress container. The memory worker stays selectable, because stress-ng
+# raises the value for it.
+OOM_SCORE_ADJ = -1000
 
 
 def testDockerInDocker(n):
@@ -56,7 +62,7 @@ def testDockerInDocker(n):
             "h%s" % (i + 1),
             dimage="dev_test",
             ip="10.0.0.%s" % (i + 1),
-            docker_args={"cpuset_cpus": "0"},
+            docker_args={"cpuset_cpus": "0", "oom_score_adj": OOM_SCORE_ADJ},
         )
         hosts.append(host)
         switch = net.addSwitch("s%s" % (i + 1))
@@ -114,7 +120,7 @@ def testDockerInDocker(n):
             h.name,
             "dev_test",
             "stress-ng -c 1 -m 1 --vm-bytes 300M",
-            docker_args={},
+            docker_args={"oom_score_adj": OOM_SCORE_ADJ},
         )
         containers.append(c)
 
