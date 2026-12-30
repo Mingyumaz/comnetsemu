@@ -1,16 +1,34 @@
 name: ComNetsEmu CI
 
+# Changes that the job does not use do not start it: Markdown files outside
+# of doc, the applications in app, which are not tested here, and some other
+# files. A later pattern wins, so doc/** is tested (the job builds the docs).
 on:
   push:
     branches:
       - master
+    paths: &tested_paths
+      - '**'
+      - '!**.md'
+      - '!app/**'
+      - '!CONTRIBUTORS'
+      - '!LICENSE'
+      - '!Vagrantfile'
+      - '!.gitignore'
+      - 'doc/**'
   pull_request:
     branches:
       - master
+    paths: *tested_paths
   schedule:
     # Run CI at 00:00 on every Monday
     - cron: '0 0 * * MON'
   workflow_dispatch:
+
+# A new run for the same branch or pull request stops the one before.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -36,12 +54,36 @@ jobs:
           dpkg-query -W -f='${Package}\n' 'docker-ce*' containerd.io \
             | xargs --no-run-if-empty sudo DEBIAN_FRONTEND=noninteractive apt-get remove -q -y
 
+      # The cache only saves downloads: apt checks every package file and
+      # downloads the ones that are missing or have a new version. The key
+      # changes every week, so that old package files do not pile up.
+      - name: Get the week for the key of the cache
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the downloaded deb packages
+        uses: actions/cache@v6
+        with:
+          path: ~/apt-archives
+          key: apt-ubuntu-26.04-${{ hashFiles('util/playbooks/install_comnetsemu.yml') }}-${{ steps.week.outputs.week }}
+          restore-keys: |
+            apt-ubuntu-26.04-${{ hashFiles('util/playbooks/install_comnetsemu.yml') }}-
+            apt-ubuntu-26.04-
+
       - name: Install ComNetsEmu
         run: |
+          mkdir -p ~/apt-archives
+          sudo find /var/cache/apt/archives -maxdepth 1 -name '*.deb' -delete
+          sudo cp -n ~/apt-archives/*.deb /var/cache/apt/archives/ 2>/dev/null || true
+          echo "deb packages from the cache: $(find ~/apt-archives -name '*.deb' | wc -l)"
           # Full upgrade is too slow...
           sudo apt-get update -qq
           # ansible, git and pip3 are part of the runner image.
           bash ./util/install.sh -a
+          # Keep the package files of this run for the cache.
+          rm -f ~/apt-archives/*.deb
+          cp /var/cache/apt/archives/*.deb ~/apt-archives/
+          echo "deb packages for the cache: $(find ~/apt-archives -name '*.deb' | wc -l), $(du -sh ~/apt-archives | cut -f1)"
 
       - name: Show the installed versions
         run: |

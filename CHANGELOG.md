@@ -11,6 +11,8 @@ And this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 -   The CI workflow runs on the Ubuntu 26.04 runner of GitHub. It installs ComNetsEmu with the installer, runs the
 	quick unit tests and the examples of `make test-examples` (with the P4 examples) and builds the HTML documentation.
+	It does not start for changes that it does not test (Markdown files outside of doc, app), a new run stops the
+	one before, and the downloaded deb packages are cached.
 -   `comnetsemu.tool` is replaced by `comnetsemu.util`. Mininet is patched directly instead of overrides.py.
 
 -   The installer targets Ubuntu 26.04 LTS (Python 3.14, Docker 29, cgroup v2). Ubuntu 20.04 is no longer supported.
