@@ -25,10 +25,11 @@ on:
     - cron: '0 0 * * MON'
   workflow_dispatch:
 
-# A new run for the same branch or pull request stops the one before.
+# A new run for the same branch or pull request stops the one before. Runs on
+# master are not stopped, so that every commit there gets its result.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
   test:
@@ -120,6 +121,17 @@ jobs:
 
       # Thanks to Baldomo (https://github.com/Baldomo)
       # Github pages actions are copied/modified from his contribution
+      # For the search for the cause when a step before failed: containers
+      # that are left, memory, and what the kernel reported (for example a
+      # container stopped at its memory limit).
+      - name: Show the state of the system
+        if: ${{ always() }}
+        run: |
+          sudo docker ps --all
+          free -m
+          df -h /
+          sudo dmesg --level=emerg,alert,crit,err | tail -n 40
+
       - name: Build HTML docs
         run: |
           make doc
