@@ -212,7 +212,9 @@ returned as a list.</p>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A list of resource usages. Each item is a tuple (cpu_usg, mem_usg)</p>
+<dd class="field-even"><p>A list of resource usages. Each item is a tuple (cpu_usg, mem_usg).
+The list is shorter than sample_num, or empty, if the container
+stops running during the measurement.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list</p>
