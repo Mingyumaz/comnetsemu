@@ -1,36 +1,61 @@
 name: ComNetsEmu CI
 
-# The CI only runs when it is started manually (Actions -> Run workflow).
-# The job below is still the one for Ubuntu 20.04 and has not been ported to
-# Ubuntu 26.04, which the installer targets now. Enable the triggers for push,
-# pull_request and schedule again when the job is ported.
 on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  schedule:
+    # Run CI at 00:00 on every Monday
+    - cron: '0 0 * * MON'
   workflow_dispatch:
 
 jobs:
   test:
-    runs-on: ubuntu-20.04
+    # The installer only supports this release.
+    runs-on: ubuntu-26.04
+    permissions:
+      # The last step pushes the HTML docs to the branch gh-pages.
+      contents: write
     steps:
       - name: Checkout ComNetsEmu source
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
-      - name: Setup Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: '3.8'
+      # The Python of the system is used and not actions/setup-python: Mininet
+      # and ComNetsEmu are installed into the system Python, where root finds
+      # them, and their dependencies come from apt.
+
+      - name: Remove the Docker packages of the runner image
+        run: |
+          # The image has Docker from download.docker.com (docker-ce,
+          # containerd.io). The installer installs docker.io from the Ubuntu
+          # repository like on a new system, and the two sets of packages
+          # conflict.
+          dpkg-query -W -f='${Package}\n' 'docker-ce*' containerd.io \
+            | xargs --no-run-if-empty sudo DEBIAN_FRONTEND=noninteractive apt-get remove -q -y
 
       - name: Install ComNetsEmu
         run: |
           # Full upgrade is too slow...
           sudo apt-get update -qq
-          # Remove the pre-installed versions on the CI VM. They are too old and lead to install errors
-          sudo apt-get remove -q -y docker docker-engine docker.io containerd runc
-          # The CI VM can not resolve the runc and containerd dependency of docker.io automatically... I don't know the detailed reason yet...
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y runc containerd
+          # ansible, git and pip3 are part of the runner image.
           bash ./util/install.sh -a
 
+      - name: Show the installed versions
+        run: |
+          lsb_release -ds
+          uname -r
+          python3 --version
+          sudo docker version --format 'Docker {{.Server.Version}}'
+          sudo ovs-vsctl --version | head -n 1
+          sudo mn --version
+          simple_switch --version
+          p4c --version
+
       - name: Run core tests
-        run:  |
+        run: |
           sudo make test-quick
 
       # Thanks to Baldomo (https://github.com/Baldomo)
@@ -40,7 +65,7 @@ jobs:
           make doc
 
       - name: Deploy HTML docs
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         if: ${{ github.ref == 'refs/heads/master' }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
