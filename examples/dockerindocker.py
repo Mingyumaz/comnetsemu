@@ -31,9 +31,10 @@ from mininet.link import TCLink
 CPU_SETS = "0"
 
 # Memory limit of each Docker host with its internal containers, in MB.
-# stress-ng lets the kernel stop its memory worker at the limit and starts a
-# new one. With a limit of only a few MB above what the other processes need,
-# the kernel sometimes stops the whole container instead.
+# The kernel enforces it by stopping a process of the group. Usually this is
+# the memory worker of stress-ng, which stress-ng then starts again, but now
+# and then the kernel stops the whole container. Both show that the limit
+# works. The lower the limit, the more often the whole container is stopped.
 MEM_LIMIT_MB = 64
 
 
@@ -124,18 +125,32 @@ def testDockerInDocker(n):
     failed = False
     for c in containers:
         usages = mgr.monResourceStats(c.name)
-        if len(usages) < 3:
-            # The container stopped during the measurement. Show why.
-            failed = True
-            c.dins.reload()
-            state = c.dins.attrs["State"]
-            print(
-                "[ERROR] Container {} is {}: exit code {}, OOMKilled: {}".format(
-                    c.name, state["Status"], state["ExitCode"], state["OOMKilled"]
+        c.dins.reload()
+        state = c.dins.attrs["State"]
+        if state["Status"] != "running":
+            if state["OOMKilled"]:
+                print(
+                    " The kernel stopped container:{} at the memory limit of {}MB".format(
+                        c.name, MEM_LIMIT_MB
+                    )
                 )
-            )
-            print(c.dins.logs(tail=10).decode("utf-8", errors="replace"))
+            else:
+                # The container stopped for another reason. Show why.
+                failed = True
+                print(
+                    "[ERROR] Container {} is {}: exit code {}".format(
+                        c.name, state["Status"], state["ExitCode"]
+                    )
+                )
+                print(c.dins.logs(tail=10).decode("utf-8", errors="replace"))
         if usages:
+            if max(u[1] for u in usages) > MEM_LIMIT_MB:
+                failed = True
+                print(
+                    "[ERROR] Container {} used more than the memory limit".format(
+                        c.name
+                    )
+                )
             print(
                 " The average CPU and Memory usage of container:{} is {:.2f}%, {:.2f}MB".format(
                     c.name,
@@ -143,7 +158,8 @@ def testDockerInDocker(n):
                     (sum(u[1] for u in usages) / len(usages)),
                 )
             )
-        else:
+        elif state["Status"] == "running":
+            failed = True
             print("[ERROR] Failed to get resource usages from manager")
 
     for c in containers:
