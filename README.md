@@ -13,7 +13,7 @@ ComNetsEmu
 >
 > - Nodes for BMv2 switches: `P4Switch`, `P4RuntimeSwitch` and `P4DockerHost`. They are based on the work of Zuo Xiang
 >   that is not part of the master branch of the original project.
-> - [P4 examples](./examples/p4/): single_switch, basic, calculator and ip-routing.
+> - [P4 examples](./examples/p4/): single_switch, basic, calculator, ip-routing and p4runtime.
 > - [T4P4S example](./examples/t4p4s/README.md): a switch that T4P4S generates from a P4 program for DPDK.
 > - Not ported: the applications in [app](./app/) that need a Ryu controller. The Vagrant setup is not tested.
 >

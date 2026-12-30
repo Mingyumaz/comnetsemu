@@ -34,6 +34,7 @@ sudo docker image ls dev_test
 | [basic](./basic) | 4 hosts, 2 switches | IPv4 forwarding with table entries from command files. |
 | [calculator](./calculator) | 2 hosts, 1 switch | A custom header: the switch calculates and answers. |
 | [ip-routing](./ip-routing) | 6 hosts, 4 switches, 2 routers | Static IP routing with a second P4 program. |
+| [p4runtime](./p4runtime) | 2 hosts, 1 switch | A P4Runtime controller sends the pipeline and the table entries over gRPC. |
 
 Run an example from its own directory, as root:
 
@@ -77,6 +78,8 @@ Things to know:
   used in the command files. The interface is named `s1-eth2`.
 - **Thrift ports.** Every switch needs its own `thrift_port`. To talk to a running switch:
   `simple_switch_CLI --thrift-port 9081`.
+- **P4Runtime.** A `P4RuntimeSwitch` also needs its own `grpc_port`. The [p4runtime](./p4runtime)
+  example shows a controller for it.
 - **ARP.** The P4 programs here do not answer ARP requests. `autoStaticArp=True` gives the hosts
   the MAC addresses of each other, and `setStaticRoute` sets the MAC address of the gateway.
 - **Hosts are Docker containers.** They keep their default route to the Docker bridge (`eth0`);
