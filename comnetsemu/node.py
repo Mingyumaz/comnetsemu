@@ -27,7 +27,7 @@ from comnetsemu.exceptions import InvalidDockerArgs
 from comnetsemu.log import debug, error, info, warn, output
 from comnetsemu.util import (
     cgroupPathOfPid,
-    checkListeningOnIPPort,
+    checkListeningOnAddr,
     checkListeningOnPort,
     dockerCgroupParent,
     dpidToStr,
@@ -729,13 +729,7 @@ class P4RuntimeSwitch(P4Switch):
     def grpcAddrInUse(self) -> bool:
         """Check if a server listens on the gRPC port, on an address that
         overlaps with grpc_ip: the same address or all addresses."""
-        wildcards = ("0.0.0.0", "::")
-        if self.grpc_ip in wildcards:
-            return checkListeningOnPort(self.grpc_port)
-        return any(
-            checkListeningOnIPPort(ip, self.grpc_port)
-            for ip in (self.grpc_ip,) + wildcards
-        )
+        return checkListeningOnAddr(self.grpc_ip, self.grpc_port)
 
     def check_switch_started(self, pid):
         for _ in range(P4_SWITCH_START_TIMEOUT * 2):
@@ -779,7 +773,10 @@ class P4RuntimeSwitch(P4Switch):
             pid = int(f.read())
         debug("P4RuntimeSwitch {} PID is {}.\n".format(self.name, pid))
         if not self.check_switch_started(pid):
-            error("P4RuntimeSwitch {} did not start correctly.\n".format(self.name))
+            error(
+                "P4RuntimeSwitch {} did not start correctly. "
+                "Check the switch log file {}.\n".format(self.name, self.log_file)
+            )
             exit(1)
         info("P4RuntimeSwitch {} has been started.\n".format(self.name))
 

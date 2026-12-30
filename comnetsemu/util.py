@@ -37,6 +37,20 @@ def checkListeningOnPort(port, kind="inet"):
     return False
 
 
+def checkListeningOnAddr(ip, port, kind="inet"):
+    """Check if a server listens on the port, on an address that overlaps
+    with ip: the same address, or all addresses on one of the two sides."""
+    wildcards = ("0.0.0.0", "::")
+    for c in psutil.net_connections(kind=kind):
+        if c.status != "LISTEN" or c.laddr.port != port:
+            continue
+        # An IPv4 address of a socket for both IP versions: ::ffff:127.0.0.1
+        laddr = c.laddr.ip.removeprefix("::ffff:")
+        if ip in wildcards or laddr in wildcards or laddr == ip:
+            return True
+    return False
+
+
 def checkListeningOnIPPort(ip, port, kind="inet"):
     for c in psutil.net_connections(kind=kind):
         if c.laddr.ip == ip and c.laddr.port == port and c.status == "LISTEN":
