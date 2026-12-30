@@ -36,8 +36,8 @@
   - name: Check the Ubuntu release
     assert:
       that:
-        - ansible_distribution == "Ubuntu"
-        - ansible_distribution_version == UBUNTU_VER
+        - ansible_facts["distribution"] == "Ubuntu"
+        - ansible_facts["distribution_version"] == UBUNTU_VER
       fail_msg: "This playbook only supports Ubuntu {{ UBUNTU_VER }} LTS."
 
   - name: Update apt-get repo and cache
