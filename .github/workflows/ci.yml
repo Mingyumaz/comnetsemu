@@ -130,6 +130,8 @@ jobs:
           sudo docker ps --all
           free -m
           df -h /
+          # The last lines of the logs of the P4 switches.
+          sudo sh -c 'tail -n 15 /tmp/p4s.*.log' || true
           # The memory workers of the example dockerindocker.py are stopped at
           # their limit several times per second: leave them out.
           sudo dmesg --level=emerg,alert,crit,err | grep -v 'stress-ng-vm' | tail -n 40 || true
