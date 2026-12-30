@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>comnetsemu.builder module &mdash; ComNetsEmu v0.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=98b44b8a" />
+
+  
+      <script src="../_static/jquery.js?v=958b65b0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=97b6c874"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="comnetsemu.clean module" href="comnetsemu.clean.html" />
+    <link rel="prev" title="comnetsemu package" href="comnetsemu.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ComNetsEmu
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">General Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap of ComNetsEmu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vm_setup_issues.html">Known VM Setup Issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">ComNetsEmu Python API</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="comnetsemu.html">comnetsemu package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="comnetsemu.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">comnetsemu.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.clean.html">comnetsemu.clean module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.cli.html">comnetsemu.cli module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.exceptions.html">comnetsemu.exceptions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.log.html">comnetsemu.log module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.net.html">comnetsemu.net module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.node.html">comnetsemu.node module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.util.html">comnetsemu.util module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.html#module-comnetsemu">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ComNetsEmu</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">ComNetsEmu Python API</a></li>
+          <li class="breadcrumb-item"><a href="comnetsemu.html">comnetsemu package</a></li>
+      <li class="breadcrumb-item active">comnetsemu.builder module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/comnetsemu.builder.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-comnetsemu.builder">
+<span id="comnetsemu-builder-module"></span><h1>comnetsemu.builder module<a class="headerlink" href="#module-comnetsemu.builder" title="Link to this heading"></a></h1>
+<p>This module contains wrappers for common builders/compilers involved in network programming.
+This helps to avoid remembering complex compiler options and flags.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="comnetsemu.builder.P4Builder">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.builder.</span></span><span class="sig-name descname"><span class="pre">P4Builder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p4_src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p4c_bin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'p4c'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'./build'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bmv2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'v1model'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'p4-16'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.builder.P4Builder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>P4 builder for P4 programs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p4_src</strong> (<em>str</em>) – The path of the P4 source code file.</p></li>
+<li><p><strong>p4c_bin</strong> (<em>str</em>) – The binary name of the P4 compiler.</p></li>
+<li><p><strong>out_dir</strong> (<em>str</em>) – The directory for P4 compiler output files.</p></li>
+<li><p><strong>target</strong> (<em>str</em>) – The target for P4 compiler.</p></li>
+<li><p><strong>arch</strong> (<em>str</em>) – The target architecture.</p></li>
+<li><p><strong>std</strong> (<em>str</em>) – The P4 language standard.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.builder.P4Builder.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mk_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#comnetsemu.builder.P4Builder.build" title="Link to this definition"></a></dt>
+<dd><p>Build P4 target files in the out_dir</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mk_dir</strong> (<em>bool</em>) – Create the output directory if it not exists.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple of two pathlib.Path objects. The first is the path of the generated JSON file. The second is the path of generated P4Runtime information file.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.builder.P4Builder.clean">
+<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.builder.P4Builder.clean" title="Link to this definition"></a></dt>
+<dd><p>Remove build directory.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="comnetsemu.builder.P4Builder.p4runtime_files_extension">
+<span class="sig-name descname"><span class="pre">p4runtime_files_extension</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'p4info.txt'</span></em><a class="headerlink" href="#comnetsemu.builder.P4Builder.p4runtime_files_extension" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="comnetsemu.builder.XDPBuilder">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.builder.</span></span><span class="sig-name descname"><span class="pre">XDPBuilder</span></span><a class="headerlink" href="#comnetsemu.builder.XDPBuilder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="comnetsemu.builder.eBPFBuilder">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.builder.</span></span><span class="sig-name descname"><span class="pre">eBPFBuilder</span></span><a class="headerlink" href="#comnetsemu.builder.eBPFBuilder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>eBPF compiler</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="comnetsemu.html" class="btn btn-neutral float-left" title="comnetsemu package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="comnetsemu.clean.html" class="btn btn-neutral float-right" title="comnetsemu.clean module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 The Deutsche Telekom Chair of Communication Networks.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

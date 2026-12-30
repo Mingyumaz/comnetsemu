@@ -1,5 +1,5 @@
-Python API
-==========
+ComNetsEmu Python API
+=====================
 
 .. toctree::
    :maxdepth: 4

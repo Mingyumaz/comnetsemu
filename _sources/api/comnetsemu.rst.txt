@@ -7,13 +7,13 @@ Submodules
 .. toctree::
    :maxdepth: 4
 
+   comnetsemu.builder
    comnetsemu.clean
    comnetsemu.cli
    comnetsemu.exceptions
+   comnetsemu.log
    comnetsemu.net
    comnetsemu.node
-   comnetsemu.overrides
-   comnetsemu.tool
    comnetsemu.util
 
 Module contents
@@ -21,5 +21,5 @@ Module contents
 
 .. automodule:: comnetsemu
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

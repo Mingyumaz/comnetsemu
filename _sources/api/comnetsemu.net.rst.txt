@@ -3,5 +3,5 @@ comnetsemu.net module
 
 .. automodule:: comnetsemu.net
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

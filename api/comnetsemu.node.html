@@ -1,115 +1,136 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>comnetsemu.node module &mdash; ComNetsEmu v0.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=98b44b8a" />
 
-    <title>comnetsemu.node module &#8212; ComNetsEmu v0.3.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=28c8e701" />
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js?v=61c88ace"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=4825356b"></script>
+  
+      <script src="../_static/jquery.js?v=958b65b0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=97b6c874"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="comnetsemu.overrides module" href="comnetsemu.overrides.html" />
-    <link rel="prev" title="comnetsemu.net module" href="comnetsemu.net.html" />
-   
-  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
-  
-  
-  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+    <link rel="next" title="comnetsemu.util module" href="comnetsemu.util.html" />
+    <link rel="prev" title="comnetsemu.net module" href="comnetsemu.net.html" /> 
+</head>
 
-  </head><body>
-  <div class="document">
-    
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
-        <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="../index.html">ComNetsEmu</a></h1>
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
 
-
-
-<p class="blurb">A virtual emulator/testbed designed for the book: Computing in Communication Networks: From Theory to Practice</p>
-
-
-
-
-
-
-<h3>Navigation</h3>
-<ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">Python API</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="comnetsemu.html">comnetsemu package</a></li>
-</ul>
-</li>
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ComNetsEmu
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">General Documentation</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../faq.html">FAQ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ref_links.html">Reference Links</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap of ComNetsEmu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../vm_setup_issues.html">Known VM Setup Issues</a></li>
 </ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="../index.html">Documentation overview</a><ul>
-  <li><a href="modules.html">Python API</a><ul>
-  <li><a href="comnetsemu.html">comnetsemu package</a><ul>
-      <li>Previous: <a href="comnetsemu.net.html" title="previous chapter">comnetsemu.net module</a></li>
-      <li>Next: <a href="comnetsemu.overrides.html" title="next chapter">comnetsemu.overrides module</a></li>
-  </ul></li>
-  </ul></li>
-  </ul></li>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">ComNetsEmu Python API</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="comnetsemu.html">comnetsemu package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="comnetsemu.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.builder.html">comnetsemu.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.clean.html">comnetsemu.clean module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.cli.html">comnetsemu.cli module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.exceptions.html">comnetsemu.exceptions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.log.html">comnetsemu.log module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.net.html">comnetsemu.net module</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">comnetsemu.node module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.util.html">comnetsemu.util module</a></li>
 </ul>
-</div>
-<div id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</div>
-<script>document.getElementById('searchbox').style.display = "block"</script>
-
-
-
-
-
-
-
+</li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.html#module-comnetsemu">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
 
         </div>
       </div>
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          
+    </nav>
 
-          <div class="body" role="main">
-            
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ComNetsEmu</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">ComNetsEmu Python API</a></li>
+          <li class="breadcrumb-item"><a href="comnetsemu.html">comnetsemu package</a></li>
+      <li class="breadcrumb-item active">comnetsemu.node module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/comnetsemu.node.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
   <section id="module-comnetsemu.node">
-<span id="comnetsemu-node-module"></span><h1>comnetsemu.node module<a class="headerlink" href="#module-comnetsemu.node" title="Permalink to this heading">¶</a></h1>
-<p>About: ComNetsEmu Node</p>
+<span id="comnetsemu-node-module"></span><h1>comnetsemu.node module<a class="headerlink" href="#module-comnetsemu.node" title="Link to this heading"></a></h1>
+<p>This module is an extension of <a class="reference external" href="https://github.com/mininet/mininet/blob/master/mininet/node.py">mininet.node</a> with additional and customized nodes.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="comnetsemu.node.APPContainer">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">APPContainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dhost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcmd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.APPContainer" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">APPContainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dhost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcmd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.APPContainer" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Application containers that should run inside a DockerHost.</p>
 <p>A wrapper class to hide the implementation details of used container
 runtime. For example, it should expose the same API for different container
 runtimes like Docker, LXC or CRI-O (If ComNetsEmu project decides to support
 them).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the APP container.</p></li>
+<li><p><strong>dhost</strong> (<em>str</em>) – Name of the DockerHost on which APP container will be deployed.</p></li>
+<li><p><strong>dimage</strong> (<em>str</em>) – Name of the image.</p></li>
+<li><p><strong>dins</strong> – The Docker container instance.</p></li>
+<li><p><strong>dcmd</strong> (<em>str</em>) – The Docker command.</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.APPContainer.getCurrentStats">
-<span class="sig-name descname"><span class="pre">getCurrentStats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.APPContainer.getCurrentStats" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getCurrentStats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.APPContainer.getCurrentStats" title="Link to this definition"></a></dt>
 <dd><p>Get decoded current stats of the Docker container.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.APPContainer.getLogs">
-<span class="sig-name descname"><span class="pre">getLogs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.APPContainer.getLogs" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getLogs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.APPContainer.getLogs" title="Link to this definition"></a></dt>
 <dd><p>Get logs from this container.</p>
 </dd></dl>
 
@@ -117,33 +138,65 @@ them).</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">DockerHost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">docker_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcmd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ishell</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bash'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ishell_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'--norc</span> <span class="pre">-is'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">DockerHost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">docker_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcmd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ishell</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bash'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ishell_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'--norc</span> <span class="pre">--noediting</span> <span class="pre">-is'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Host</span></code></p>
 <p>Node that represents a docker container.</p>
 <p>This part is inspired by:
 - <a class="reference external" href="http://techandtrains.com/2014/08/21/docker-container-as-mininet-host/">http://techandtrains.com/2014/08/21/docker-container-as-mininet-host/</a>
 - DockerHost implementation from Patrick Ziegler (<a class="reference external" href="mailto:patrick&#46;ziegler&#37;&#52;&#48;tu-dresden&#46;de">patrick<span>&#46;</span>ziegler<span>&#64;</span>tu-dresden<span>&#46;</span>de</a>)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – Name of the DockerHost.</p></li>
+<li><p><strong>dimage</strong> – Name of the docker image.</p></li>
+<li><p><strong>(</strong><strong>dict</strong><strong>)</strong> (<em>docker_args</em>) – All other keyword arguments supported by Docker-py.
+e.g. CPU and memory related limitations. Some parameters are overriden for DockerHost’s functionalities.</p></li>
+<li><p><strong>dcmd</strong> – Command to execute when create the DockerHost.</p></li>
+<li><p><strong>ishell</strong> – The command to run interactive shell on the host.</p></li>
+<li><p><strong>ishell_args</strong> – Arguments for running the ishell.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Variables<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>dins</strong> – Docker container instance created by the Docker-py run API.
+Check <a class="reference external" href="https://docker-py.readthedocs.io/en/stable/containers.html#container-objects">https://docker-py.readthedocs.io/en/stable/containers.html#container-objects</a>
+for details.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.DockerHost.cgroupPath">
+<span class="sig-name descname"><span class="pre">cgroupPath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#comnetsemu.node.DockerHost.cgroupPath" title="Link to this definition"></a></dt>
+<dd><p>Get the path of the parent cgroup shared by this DockerHost and its APP containers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Absolute path of the cgroup directory.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost.cleanup">
-<span class="sig-name descname"><span class="pre">cleanup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.cleanup" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">cleanup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.cleanup" title="Link to this definition"></a></dt>
 <dd><p>Help python collect its garbage.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost.cmd">
-<span class="sig-name descname"><span class="pre">cmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.cmd" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">cmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.cmd" title="Link to this definition"></a></dt>
 <dd><p>Send a command, wait for output, and return it.
 cmd: string</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost.docker_args_default">
-<span class="sig-name descname"><span class="pre">docker_args_default</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'auto_remove':</span> <span class="pre">True,</span> <span class="pre">'detach':</span> <span class="pre">True,</span> <span class="pre">'init':</span> <span class="pre">True,</span> <span class="pre">'labels':</span> <span class="pre">{'comnetsemu':</span> <span class="pre">'dockerhost'},</span> <span class="pre">'network_mode':</span> <span class="pre">'bridge',</span> <span class="pre">'privileged':</span> <span class="pre">True,</span> <span class="pre">'stdin_open':</span> <span class="pre">True,</span> <span class="pre">'tty':</span> <span class="pre">True}</span></em><a class="headerlink" href="#comnetsemu.node.DockerHost.docker_args_default" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">docker_args_default</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'auto_remove':</span> <span class="pre">True,</span> <span class="pre">'detach':</span> <span class="pre">True,</span> <span class="pre">'init':</span> <span class="pre">True,</span> <span class="pre">'labels':</span> <span class="pre">{'comnetsemu':</span> <span class="pre">'dockerhost'},</span> <span class="pre">'network_mode':</span> <span class="pre">'bridge',</span> <span class="pre">'privileged':</span> <span class="pre">True,</span> <span class="pre">'stdin_open':</span> <span class="pre">True,</span> <span class="pre">'tty':</span> <span class="pre">True}</span></em><a class="headerlink" href="#comnetsemu.node.DockerHost.docker_args_default" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost.popen">
-<span class="sig-name descname"><span class="pre">popen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.popen" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">popen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.popen" title="Link to this definition"></a></dt>
 <dd><p>Return a Popen() object in node’s namespace
 args: Popen() args, single list, or string
 kwargs: Popen() keyword args</p>
@@ -151,14 +204,14 @@ kwargs: Popen() keyword args</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost.sendCmd">
-<span class="sig-name descname"><span class="pre">sendCmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.sendCmd" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">sendCmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.sendCmd" title="Link to this definition"></a></dt>
 <dd><p>Send a command, followed by a command to echo a sentinel,
 and return without waiting for the command to complete.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost.setIP">
-<span class="sig-name descname"><span class="pre">setIP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefixLen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.setIP" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">setIP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefixLen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.setIP" title="Link to this definition"></a></dt>
 <dd><p>Set the IP address for an interface.
 intf: intf or intf name
 ip: IP address as a string
@@ -168,14 +221,205 @@ kwargs: any additional arguments for intf.setIP</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost.startShell">
-<span class="sig-name descname"><span class="pre">startShell</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.startShell" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">startShell</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.startShell" title="Link to this definition"></a></dt>
 <dd><p>Start a shell process for running commands</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.DockerHost.terminate">
-<span class="sig-name descname"><span class="pre">terminate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.terminate" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">terminate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.terminate" title="Link to this definition"></a></dt>
 <dd><p>Stop docker container</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.DockerHost.updateResources">
+<span class="sig-name descname"><span class="pre">updateResources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cpu_quota</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cpu_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mem_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.DockerHost.updateResources" title="Link to this definition"></a></dt>
+<dd><p>Update the resource limits of this DockerHost together with all APP containers deployed on it.</p>
+<p>The limits are set on the parent cgroup of the DockerHost. Limits given
+in docker_args, or set with dins.update(), only apply to the container
+of the DockerHost itself.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cpu_quota</strong> (<em>int</em>) – CPU time in microseconds per cpu_period. -1 removes the limit.</p></li>
+<li><p><strong>cpu_period</strong> (<em>int</em>) – Length of the CPU period in microseconds.</p></li>
+<li><p><strong>mem_limit</strong> (<em>int</em>) – Memory limit in bytes. -1 removes the limit.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="comnetsemu.node.P4DockerHost">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">P4DockerHost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">docker_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcmd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ishell</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bash'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ishell_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'--norc</span> <span class="pre">--noediting</span> <span class="pre">-is'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4DockerHost" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#comnetsemu.node.DockerHost" title="comnetsemu.node.DockerHost"><code class="xref py py-class docutils literal notranslate"><span class="pre">DockerHost</span></code></a></p>
+<p>DockerHost with custom configuration to work with software P4 switches (BMv2)</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4DockerHost.config">
+<span class="sig-name descname"><span class="pre">config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">params</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4DockerHost.config" title="Link to this definition"></a></dt>
+<dd><p>Configure host</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4DockerHost.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4DockerHost.describe" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4DockerHost.setStaticRoute">
+<span class="sig-name descname"><span class="pre">setStaticRoute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gw_ip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gw_mac</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4DockerHost.setStaticRoute" title="Link to this definition"></a></dt>
+<dd><p>Add a route through a gateway with a static MAC address.</p>
+<p>P4 programs usually do not answer ARP requests. The MAC address of the
+gateway (e.g. the port of the P4 switch) is therefore set statically.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dst</strong> (<em>str</em>) – Destination of the route, e.g. 10.0.0.0/16 or default.</p></li>
+<li><p><strong>gw_ip</strong> (<em>str</em>) – IP address of the gateway.</p></li>
+<li><p><strong>gw_mac</strong> (<em>str</em>) – MAC address of the gateway.</p></li>
+<li><p><strong>intf</strong> – Interface or interface name. The default interface is used if not given.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="comnetsemu.node.P4RuntimeSwitch">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">P4RuntimeSwitch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">json_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thrift_port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grpc_port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sw_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'simple_switch_grpc'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4RuntimeSwitch" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#comnetsemu.node.P4Switch" title="comnetsemu.node.P4Switch"><code class="xref py py-class docutils literal notranslate"><span class="pre">P4Switch</span></code></a></p>
+<p>BMv2 switch with gRPC support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the switch</p></li>
+<li><p><strong>json_path</strong> (<em>str</em>) – Path to the P4 compiled JSON output</p></li>
+<li><p><strong>thrift_port</strong> (<em>int</em>) – Port of the Thrift server</p></li>
+<li><p><strong>grpc_port</strong> (<em>int</em>) – Port of the P4Rutime gRPC server</p></li>
+<li><p><strong>sw_path</strong> (<em>str</em>) – Switch binary to execute. Must be available in system $PATH.</p></li>
+<li><p><strong>log_file</strong> (<em>str</em>) – The path of the logging file</p></li>
+<li><p><strong>pcap_dump</strong> (<em>bool</em>) – Whether to dump pcap files to disk</p></li>
+<li><p><strong>log_console</strong> (<em>bool</em>) – Whether to log into console</p></li>
+<li><p><strong>device_id</strong> (<em>int</em>) – Unique ID for the switch</p></li>
+<li><p><strong>enable_debugger</strong> (<em>bool</em>) – Whether to enable debugger</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4RuntimeSwitch.check_switch_started">
+<span class="sig-name descname"><span class="pre">check_switch_started</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4RuntimeSwitch.check_switch_started" title="Link to this definition"></a></dt>
+<dd><p>While the process is running (pid exists), we check if the Thrift
+server has been started. If the Thrift server is ready, we assume that
+the switch was started successfully. This is only reliable if the Thrift
+server is started at the end of the init process</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4RuntimeSwitch.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4RuntimeSwitch.describe" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4RuntimeSwitch.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">controllers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4RuntimeSwitch.start" title="Link to this definition"></a></dt>
+<dd><p>Start up a new P4 switch</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">P4Switch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">json_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thrift_port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sw_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'simple_switch'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcap_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_console</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable_debugger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4Switch" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Switch</span></code></p>
+<p>P4Switch: BMv2 simple_switch</p>
+<p>This is the <cite>simple_switch</cite> target (<a class="reference external" href="https://github.com/p4lang/behavioral-model/blob/main/targets/README.md">https://github.com/p4lang/behavioral-model/blob/main/targets/README.md</a>)
+provided by bmv2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the switch</p></li>
+<li><p><strong>json_path</strong> (<em>str</em>) – Path to the P4 compiled JSON output</p></li>
+<li><p><strong>thrift_port</strong> (<em>int</em>) – Port of the Thrift server</p></li>
+<li><p><strong>sw_path</strong> (<em>str</em>) – Switch binary to execute. Must be available in system $PATH.</p></li>
+<li><p><strong>log_file</strong> (<em>str</em>) – The path of the logging file</p></li>
+<li><p><strong>pcap_dump</strong> (<em>bool</em>) – Whether to dump pcap files to disk</p></li>
+<li><p><strong>log_console</strong> (<em>bool</em>) – Whether to log into console</p></li>
+<li><p><strong>device_id</strong> (<em>int</em>) – Unique ID for the switch. The default 0 assigns the next free ID.</p></li>
+<li><p><strong>enable_debugger</strong> (<em>bool</em>) – Whether to enable debugger</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.attach">
+<span class="sig-name descname"><span class="pre">attach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">intf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4Switch.attach" title="Link to this definition"></a></dt>
+<dd><p>Connect a data port</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.check_switch_started">
+<span class="sig-name descname"><span class="pre">check_switch_started</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4Switch.check_switch_started" title="Link to this definition"></a></dt>
+<dd><p>While the process is running (pid exists), we check if the Thrift
+server has been started. If the Thrift server is ready, we assume that
+the switch was started successfully. This is only reliable if the Thrift
+server is started at the end of the init process</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4Switch.describe" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.detach">
+<span class="sig-name descname"><span class="pre">detach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">intf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4Switch.detach" title="Link to this definition"></a></dt>
+<dd><p>Disconnect a data port</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.next_device_id">
+<span class="sig-name descname"><span class="pre">next_device_id</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#comnetsemu.node.P4Switch.next_device_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.runCLI">
+<span class="sig-name descname"><span class="pre">runCLI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commands</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">commands_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#comnetsemu.node.P4Switch.runCLI" title="Link to this definition"></a></dt>
+<dd><p>Run commands of the runtime CLI (simple_switch_CLI) on this switch.</p>
+<p>Use it after the switch has been started, e.g. to add table entries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>commands</strong> (<em>str</em>) – Commands for the CLI, separated by newlines.</p></li>
+<li><p><strong>commands_file</strong> (<em>str</em>) – Path of a file with one command per line.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The output of the CLI.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.setup">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">setup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4Switch.setup" title="Link to this definition"></a></dt>
+<dd><p>Make sure our class dependencies are available</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">controllers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4Switch.start" title="Link to this definition"></a></dt>
+<dd><p>Start up a new P4 switch</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4Switch.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4Switch.stop" title="Link to this definition"></a></dt>
+<dd><p>Terminate P4 switch.</p>
 </dd></dl>
 
 </dd></dl>
@@ -183,26 +427,34 @@ kwargs: any additional arguments for intf.setIP</p>
 </section>
 
 
+           </div>
           </div>
-          
-        </div>
-      </div>
-    <div class="clearer"></div>
-  </div>
-    <div class="footer">
-      &copy;2024 The Deutsche Telekom Chair of Communication Networks.
-      
-      |
-      Powered by <a href="http://sphinx-doc.org/">Sphinx 7.1.2</a>
-      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.13</a>
-      
-      |
-      <a href="../_sources/api/comnetsemu.node.rst.txt"
-          rel="nofollow">Page source</a>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="comnetsemu.net.html" class="btn btn-neutral float-left" title="comnetsemu.net module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="comnetsemu.util.html" class="btn btn-neutral float-right" title="comnetsemu.util module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
-    
+  <hr/>
 
-    
-  </body>
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 The Deutsche Telekom Chair of Communication Networks.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
 </html>

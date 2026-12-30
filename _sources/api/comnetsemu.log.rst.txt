@@ -1,0 +1,7 @@
+comnetsemu.log module
+=====================
+
+.. automodule:: comnetsemu.log
+   :members:
+   :show-inheritance:
+   :undoc-members:
