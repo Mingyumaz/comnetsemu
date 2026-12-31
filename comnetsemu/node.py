@@ -29,7 +29,6 @@ from comnetsemu.log import debug, error, info, warn, output
 from comnetsemu.util import (
     cgroupPathOfPid,
     checkListeningOnAddr,
-    checkListeningOnPort,
     dockerCgroupParent,
     dpidToStr,
 )
@@ -569,14 +568,26 @@ class P4Switch(Switch):
         server has been started. If the Thrift server is ready, we assume that
         the switch was started successfully. This is only reliable if the Thrift
         server is started at the end of the init process"""
-        while True:
+        for _ in range(P4_SWITCH_START_TIMEOUT * 2):
             if not os.path.exists(os.path.join("/proc", str(pid))):
                 return False
-            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            sock.settimeout(0.5)
-            result = sock.connect_ex(("localhost", self.thrift_port))
-            if result == 0:
-                return True
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+                sock.settimeout(0.5)
+                if sock.connect_ex(("localhost", self.thrift_port)) == 0:
+                    return True
+            sleep(0.5)
+        return False
+
+    def _reportStartFailure(self):
+        try:
+            with open(self.log_file, encoding="utf-8", errors="replace") as f:
+                log = "".join(f.readlines()[-10:])
+        except OSError as e:
+            log = f"{e}\n"
+        error(
+            "P4 switch {} did not start correctly. "
+            "The end of its log file {}:\n{}".format(self.name, self.log_file, log)
+        )
 
     def start(self, controllers):
         "Start up a new P4 switch"
@@ -610,10 +621,7 @@ class P4Switch(Switch):
         debug("P4 switch {} PID is {}.\n".format(self.name, pid))
         sleep(1)
         if not self.check_switch_started(pid):
-            error(
-                "P4 switch {} did not start correctly."
-                "Check the switch log file.\n".format(self.name)
-            )
+            self._reportStartFailure()
             exit(1)
         info("P4 switch {} has been started.\n".format(self.name))
 
@@ -729,6 +737,11 @@ class P4RuntimeSwitch(P4Switch):
             name, json_path, thrift_port, sw_path=sw_path, **kwargs
         )
 
+    def _grpcAddress(self, ip) -> str:
+        # gRPC wants an IPv6 address in brackets.
+        host = f"{ip}" if ip.version == 4 else f"[{ip}]"
+        return f"{host}:{self.grpc_port}"
+
     def grpcAddrInUse(self) -> bool:
         """Check if a server listens on the gRPC port, on an address that
         overlaps with grpc_ip: the same address or all addresses."""
@@ -741,6 +754,7 @@ class P4RuntimeSwitch(P4Switch):
             if self.grpcAddrInUse():
                 return True
             sleep(0.5)
+        return False
 
     def start(self, controllers=None):
         info("Starting P4RuntimeSwitch {}.\n".format(self.name))
@@ -749,7 +763,7 @@ class P4RuntimeSwitch(P4Switch):
             if not intf.IP():
                 args.extend(["-i", str(port) + "@" + intf.name])
         if self.pcap_dump:
-            args.append("--pcap %s" % self.pcap_dump)
+            args.append("--pcap")
         if self.nanomsg:
             args.extend(["--nanolog", self.nanomsg])
         args.extend(["--device-id", str(self.device_id)])
@@ -763,14 +777,8 @@ class P4RuntimeSwitch(P4Switch):
             args.append("--log-console")
         if self.thrift_port:
             args.append("--thrift-port " + str(self.thrift_port))
-        if self.grpc_port:
-            # gRPC wants an IPv6 address in brackets.
-            ip = "{}" if self.grpc_ip.version == 4 else "[{}]"
-            args.append(
-                "-- --grpc-server-addr {}:{}".format(
-                    ip.format(self.grpc_ip), self.grpc_port
-                )
-            )
+        # The options of simple_switch_grpc itself follow after "--".
+        args.append("-- --grpc-server-addr " + self._grpcAddress(self.grpc_ip))
         cmd = " ".join(args)
         info(cmd + "\n")
 
@@ -780,10 +788,7 @@ class P4RuntimeSwitch(P4Switch):
             pid = int(f.read())
         debug("P4RuntimeSwitch {} PID is {}.\n".format(self.name, pid))
         if not self.check_switch_started(pid):
-            error(
-                "P4RuntimeSwitch {} did not start correctly. "
-                "Check the switch log file {}.\n".format(self.name, self.log_file)
-            )
+            self._reportStartFailure()
             exit(1)
         info("P4RuntimeSwitch {} has been started.\n".format(self.name))
 
