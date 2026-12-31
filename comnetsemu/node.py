@@ -18,6 +18,7 @@ import subprocess
 import tempfile
 import time
 import socket
+import weakref
 
 from sys import exit
 from time import sleep
@@ -700,7 +701,11 @@ class P4RuntimeSwitch(P4Switch):
         the default 0.0.0.0 lets every host that reaches this machine control the switch. Use 127.0.0.1
         for a controller that runs on this machine. An IPv6 address is given without brackets.
     :type grpc_ip: str
-    :raise ValueError: grpc_ip is not an IP address
+    :param cpu_port: Number of the port between the P4 program and the P4Runtime controller, for packet-in
+        and packet-out. It must not be the number of another port, and at most 510 with v1model. The default
+        0 disables packet-in and packet-out.
+    :type cpu_port: int
+    :raise ValueError: grpc_ip is not an IP address, or cpu_port is out of range
     :param sw_path: Switch binary to execute. Must be available in system $PATH.
     :type sw_path: str
     :param log_file: The path of the logging file
@@ -723,9 +728,16 @@ class P4RuntimeSwitch(P4Switch):
         grpc_port: int,
         sw_path: str = "simple_switch_grpc",
         grpc_ip: str = "0.0.0.0",
+        cpu_port: int = 0,
         **kwargs,
     ):
         self.grpc_port = grpc_port
+        # 511 is the port that drops a packet.
+        if not 0 <= cpu_port <= 510:
+            raise ValueError(f"Invalid number of the CPU port: {cpu_port}")
+        self.cpu_port = cpu_port
+        # The controllers of connectController(), until they are closed and not used any more.
+        self._controllers = weakref.WeakSet()
         # Also keeps anything but an address out of the command line of the switch.
         self.grpc_ip = ipaddress.ip_address(grpc_ip)
         if self.grpcAddrInUse():
@@ -741,6 +753,37 @@ class P4RuntimeSwitch(P4Switch):
         # gRPC wants an IPv6 address in brackets.
         host = f"{ip}" if ip.version == 4 else f"[{ip}]"
         return f"{host}:{self.grpc_port}"
+
+    def connectController(self, election_id: int = 1):
+        """Connect a P4Runtime controller to this switch, after the switch has been started.
+
+        :param election_id: The controller with the highest ID is the primary one.
+        :type election_id: int
+        :return: The controller. It is the primary one of the switch. It is closed when the switch is stopped.
+        :rtype: comnetsemu.p4runtime.P4RuntimeController
+        """
+        # Not at the top: only this method needs the Python modules of P4Runtime.
+        from comnetsemu.p4runtime import P4RuntimeController
+
+        ip = self.grpc_ip
+        if ip.is_unspecified:
+            ip = ipaddress.ip_address("127.0.0.1" if ip.version == 4 else "::1")
+        controller = P4RuntimeController(
+            self._grpcAddress(ip), self.device_id, election_id
+        )
+        try:
+            controller.becomePrimary()
+        except BaseException:
+            controller.close()
+            raise
+        self._controllers.add(controller)
+        return controller
+
+    def stop(self):
+        "Close the controllers of connectController() and terminate the switch."
+        for controller in list(self._controllers):
+            controller.close()
+        super().stop()
 
     def grpcAddrInUse(self) -> bool:
         """Check if a server listens on the gRPC port, on an address that
@@ -779,6 +822,8 @@ class P4RuntimeSwitch(P4Switch):
             args.append("--thrift-port " + str(self.thrift_port))
         # The options of simple_switch_grpc itself follow after "--".
         args.append("-- --grpc-server-addr " + self._grpcAddress(self.grpc_ip))
+        if self.cpu_port:
+            args.append("--cpu-port " + str(self.cpu_port))
         cmd = " ".join(args)
         info(cmd + "\n")
 

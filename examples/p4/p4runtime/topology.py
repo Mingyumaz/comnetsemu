@@ -22,40 +22,32 @@ from comnetsemu.net import Containernet
 from comnetsemu.node import P4DockerHost, P4RuntimeSwitch
 from mininet.link import TCLink
 
-from controller import P4RuntimeController
-
 AUTOTEST_MODE = os.environ.get("COMNETSEMU_AUTOTEST_MODE", 0)
 
-GRPC_PORT = 50051
-DEVICE_ID = 1
 TABLE = "MyIngress.ipv4_lpm"
+FIELD = "hdr.ipv4.dstAddr"
 ACTION = "MyIngress.direct_to_port"
 # IP address of a host -> port of the switch that leads to it.
 ROUTES = {"192.168.0.1": 1, "192.168.0.2": 2}
 
 
-def run_controller(p4info_path: str, json_path: str) -> dict:
+def run_controller(s1: P4RuntimeSwitch, p4info_path: str, json_path: str) -> dict:
     """Configure the switch over P4Runtime.
 
     :return: The entries read back from the table of the switch, in the form
         of ROUTES. Only entries with a prefix of 32 bits and the action
         ACTION are returned.
     """
-    controller = P4RuntimeController(f"127.0.0.1:{GRPC_PORT}", DEVICE_ID)
-    try:
-        info("*** Controller: become the primary controller of s1\n")
-        controller.becomePrimary()
-
+    info("*** Controller: become the primary controller of s1\n")
+    with s1.connectController() as controller:
         info("*** Controller: send the pipeline (P4Info and BMv2 JSON)\n")
         controller.setPipeline(p4info_path, json_path)
 
         for ip, port in ROUTES.items():
             info(f"*** Controller: insert {ip}/32 => port {port} into {TABLE}\n")
-            entry = controller.buildLpmEntry(
+            entry = controller.buildTableEntry(
                 table=TABLE,
-                field="hdr.ipv4.dstAddr",
-                value=int(ipaddress.IPv4Address(ip)),
-                prefix_len=32,
+                match={FIELD: (ip, 32)},
                 action=ACTION,
                 params={"port": port},
             )
@@ -64,24 +56,19 @@ def run_controller(p4info_path: str, json_path: str) -> dict:
         entries = controller.readTableEntries(TABLE)
         info(f"*** Controller: {len(entries)} entries read back from {TABLE}\n")
         routes = {}
-        for entry in entries:
-            # An entry that matches everything has no match field, and an
-            # action like drop has no parameter: not one of the routes.
-            if len(entry.match) != 1 or len(entry.action.action.params) != 1:
+        for entry in map(controller.parseTableEntry, entries):
+            # An entry that matches everything has no match field, and an action like
+            # drop has no parameter: not one of the routes.
+            if FIELD not in entry["match"] or entry["action"] != ACTION:
                 print(f"Another entry in {TABLE}: {entry}")
                 continue
-            address = ipaddress.IPv4Address(
-                int.from_bytes(entry.match[0].lpm.value, "big")
-            )
-            prefix_len = entry.match[0].lpm.prefix_len
-            action = controller.actionName(entry.action.action.action_id)
-            port = int.from_bytes(entry.action.action.params[0].value, "big")
-            print(f"{address}/{prefix_len} => {action}, port {port}")
-            if prefix_len == 32 and action == ACTION:
-                routes[str(address)] = port
+            address, prefix_len = entry["match"][FIELD]
+            address = str(ipaddress.IPv4Address(address))
+            port = entry["params"]["port"]
+            print(f"{address}/{prefix_len} => {entry['action']}, port {port}")
+            if prefix_len == 32:
+                routes[address] = port
         return routes
-    finally:
-        controller.close()
 
 
 def run_test_topo(p4info_path: str, json_path: str) -> bool:
@@ -119,11 +106,10 @@ def run_test_topo(p4info_path: str, json_path: str) -> bool:
             cls=P4RuntimeSwitch,
             json_path=json_path,
             thrift_port=9090,
-            grpc_port=GRPC_PORT,
+            grpc_port=50051,
             # The controller runs on this machine. The gRPC server has no
             # authentication, so do not open it to the network.
             grpc_ip="127.0.0.1",
-            device_id=DEVICE_ID,
         )
 
         info("*** Creating links\n")
@@ -139,7 +125,7 @@ def run_test_topo(p4info_path: str, json_path: str) -> bool:
         h1.cmd("arp -s 192.168.0.2 10:00:00:00:00:02")
         h2.cmd("arp -s 192.168.0.1 10:00:00:00:00:01")
 
-        routes = run_controller(p4info_path, json_path)
+        routes = run_controller(s1, p4info_path, json_path)
 
         loss = net.ping(hosts=[h1, h2])
         print(f"The loss rate between h1 and h2: {loss}")
@@ -151,7 +137,7 @@ def run_test_topo(p4info_path: str, json_path: str) -> bool:
 
         return routes == ROUTES and loss == 0
     finally:
-        info("*** Stopping network")
+        info("*** Stopping network\n")
         if net:
             net.stop()
 
