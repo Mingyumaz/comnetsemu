@@ -33,7 +33,7 @@ class P4Builder:
     :type std: str
     """
 
-    p4runtime_files_extension = "p4info.txt"
+    p4runtime_files_extension = "p4info.txtpb"
 
     def __init__(
         self,
