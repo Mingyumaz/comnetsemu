@@ -61,12 +61,17 @@ jobs:
       # The cache only saves downloads: apt checks every package file and
       # downloads the ones that are missing or have a new version. The key
       # changes every week, so that old package files do not pile up.
+      # Without the cache the P4 packages (210 MB) come from
+      # download.opensuse.org, which takes from 40 seconds to more than 15
+      # minutes. So a run that fails or is stopped saves the packages that it
+      # has, for the next one.
       - name: Get the week for the key of the cache
         id: week
         run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache the downloaded deb packages
-        uses: actions/cache@v6
+      - name: Get the downloaded deb packages from the cache
+        id: cache
+        uses: actions/cache/restore@v6
         with:
           path: ~/apt-archives
           key: apt-ubuntu-26.04-${{ hashFiles('util/playbooks/install_comnetsemu.yml') }}-${{ steps.week.outputs.week }}
@@ -75,6 +80,8 @@ jobs:
             apt-ubuntu-26.04-
 
       - name: Install ComNetsEmu
+        id: install
+        timeout-minutes: 15
         run: |
           mkdir -p ~/apt-archives
           sudo find /var/cache/apt/archives -maxdepth 1 -name '*.deb' -delete
@@ -84,10 +91,28 @@ jobs:
           sudo apt-get update -qq
           # ansible, git and pip3 are part of the runner image.
           bash ./util/install.sh -a
-          # Keep the package files of this run for the cache.
+
+      - name: Collect the deb packages for the cache
+        id: packages
+        if: ${{ always() && steps.cache.outputs.cache-hit != 'true' }}
+        run: |
           rm -f ~/apt-archives/*.deb
           cp /var/cache/apt/archives/*.deb ~/apt-archives/
           echo "deb packages for the cache: $(find ~/apt-archives -name '*.deb' | wc -l), $(du -sh ~/apt-archives | cut -f1)"
+          # An incomplete set gets a key of its own. A cache can not be
+          # replaced, and this one is only used if there is no complete one.
+          if [ "${{ steps.install.outcome }}" = success ]; then
+            echo "key=${{ steps.cache.outputs.cache-primary-key }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "key=apt-ubuntu-26.04-partial-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save the deb packages in the cache
+        if: ${{ always() && steps.packages.outcome == 'success' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/apt-archives
+          key: ${{ steps.packages.outputs.key }}
 
       - name: Show the installed versions
         run: |
