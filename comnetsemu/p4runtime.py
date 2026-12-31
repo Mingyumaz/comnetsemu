@@ -21,7 +21,6 @@ The steps of a P4Runtime session are:
 
 import collections
 import ipaddress
-import queue
 import re
 import threading
 
@@ -34,7 +33,7 @@ from comnetsemu.log import error
 
 # Seconds to wait for an answer of the switch.
 TIMEOUT = 10
-# Packets of the switch that wait for receivePacket(). More packets are dropped.
+# Packets that wait: of the switch for receivePacket(), of sendPacket() for the switch.
 MAX_PACKETS = 1024
 
 
@@ -93,19 +92,19 @@ class P4RuntimeController:
         self.channel = grpc.insecure_channel(address)
         self.stub = p4runtime_pb2_grpc.P4RuntimeStub(self.channel)
 
-        # The stream channel stays open for the whole session. Requests are taken from a
-        # queue. A thread handles the messages of the switch: packets wait for
-        # receivePacket(), of the arbitration only the last message counts.
+        # The stream channel stays open for the whole session. gRPC takes the requests
+        # from _nextRequest(). A thread handles the messages of the switch: packets wait
+        # for receivePacket(), of the arbitration only the last message counts.
         self._closed = False
-        self._requests = queue.Queue()
+        self._requests = collections.deque()
         self._packets = collections.deque()
         self.dropped_packets = 0
         self._arbitration = None
         self._arbitration_sent = False
         self._end = None  # the exception that ended the stream channel
-        # Protects _packets, _arbitration and _end and tells about their changes.
+        # Protects the attributes above and tells about their changes.
         self._changed = threading.Condition()
-        self._stream = self.stub.StreamChannel(iter(self._requests.get, None))
+        self._stream = self.stub.StreamChannel(self._nextRequest())
         self._reader = threading.Thread(target=self._readStream, daemon=True)
         self._reader.start()
 
@@ -114,6 +113,37 @@ class P4RuntimeController:
 
     def __exit__(self, *args):
         self.close()
+
+    def _nextRequest(self):
+        """Give the requests to gRPC, until the session ends."""
+        while True:
+            with self._changed:
+                self._changed.wait_for(
+                    lambda: self._requests or self._closed or self._end is not None
+                )
+                if not self._requests or self._end is not None:
+                    return
+                request = self._requests.popleft()
+                self._changed.notify_all()
+            yield request
+
+    def _sendRequest(self, request):
+        """Wait until there is space for the request and add it."""
+        with self._changed:
+            space = self._changed.wait_for(
+                lambda: self._closed
+                or self._end is not None
+                or len(self._requests) < MAX_PACKETS,
+                TIMEOUT,
+            )
+            if self._end is not None:
+                raise self._end
+            if self._closed:
+                raise ConnectionError("The controller is closed")
+            if not space:
+                raise TimeoutError("The switch does not take the packets")
+            self._requests.append(request)
+            self._changed.notify_all()
 
     def _readStream(self):
         end = ConnectionError("The switch closed the stream channel")
@@ -158,6 +188,9 @@ class P4RuntimeController:
     def becomePrimary(self, wait: float = 0):
         """Wait until the switch confirms this controller as the primary one.
 
+        Another primary controller could have sent another P4 program to the switch. Call
+        setPipeline() after it has left.
+
         :param wait: Seconds to wait for another primary controller to leave.
         :type wait: float
         :raise RuntimeError: Another controller has a higher election ID.
@@ -174,7 +207,7 @@ class P4RuntimeController:
             request.arbitration.device_id = self.device_id
             request.arbitration.election_id.high = 0
             request.arbitration.election_id.low = self.election_id
-            self._requests.put(request)
+            self._sendRequest(request)
 
         with self._changed:
             if not self._changed.wait_for(
@@ -194,7 +227,7 @@ class P4RuntimeController:
 
     def setPipeline(self, p4info_path: str, json_path: str):
         """Send the P4 program to the switch. The tables of the switch are empty
-        afterwards.
+        afterwards. Packets that wait for receivePacket() are dropped.
 
         :param p4info_path: P4Info file in text format, written by p4c.
         :type p4info_path: str
@@ -462,6 +495,7 @@ class P4RuntimeController:
         :type metadata: dict
         :raise ConnectionError: The session was closed.
         :raise grpc.RpcError: The connection failed.
+        :raise TimeoutError: Too many packets wait for the switch.
         """
         fields = self._packetMetadata("packet_out")
         if set(metadata) != {field.name for field in fields}:
@@ -474,12 +508,7 @@ class P4RuntimeController:
             item = request.packet.metadata.add()
             item.metadata_id = field.id
             item.value = encode(metadata[field.name], field.bitwidth)
-        with self._changed:
-            if self._end is not None:
-                raise self._end
-            if self._closed:
-                raise ConnectionError("The controller is closed")
-            self._requests.put(request)
+        self._sendRequest(request)
 
     def receivePacket(self, timeout: float = None):
         """Wait for a packet that the switch sends to the controller (packet-in).
@@ -514,10 +543,10 @@ class P4RuntimeController:
             if self._closed:
                 return
             self._closed = True
-            # The end of the requests. The switch handles the ones before it, forgets
+            # This ends the requests. The switch handles the ones that wait, forgets
             # this controller and then ends the stream channel. Without waiting for
             # that, a new controller with the same election ID could be refused.
-            self._requests.put(None)
+            self._changed.notify_all()
         self._reader.join(TIMEOUT)
         self._stream.cancel()
         self.channel.close()

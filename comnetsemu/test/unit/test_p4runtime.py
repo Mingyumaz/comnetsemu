@@ -291,6 +291,23 @@ class TestP4RuntimeController(unittest.TestCase):
         self.assertIsNotNone(c.receivePacket(timeout=0))
         self.assertIsNone(c.receivePacket(timeout=0))
 
+    def test_send_many_packets(self):
+        """sendPacket() waits for space, and close() sends the packets that wait."""
+        c = self.controller
+        with unittest.mock.patch("comnetsemu.p4runtime.MAX_PACKETS", 3):
+            for _ in range(200):
+                c.sendPacket(bytes(14), {"egress_port": 1})
+                self.assertLessEqual(len(c._requests), 3)
+        c.close()
+        with self.switch.connectController(election_id=2) as other:
+            # The switch still runs the same program.
+            other.p4info = c.p4info
+            deadline = time.monotonic() + 5
+            packets = 0
+            while packets < 200 and time.monotonic() < deadline:
+                packets, _ = other.readCounter("MyIngress.packet_counter", 2)
+        self.assertEqual(packets, 200)
+
     def test_stop_closes_controllers(self):
         """The switch forgets a closed controller, and closes the others."""
         switch = P4RuntimeSwitch(
