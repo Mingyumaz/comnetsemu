@@ -214,11 +214,16 @@ class APPContainerManager:
 
         :param name (str): Name of the container
         """
-        try:
-            dins = self.dclt.containers.get(name)
-        except docker.errors.NotFound:
-            return None
-        return dins
+        # Not containers.get(name): without a container of this name, Docker takes the
+        # name for the start of an ID. "c2" then finds the container c240d71b93be.
+        # Docker also accepts the name "/c2" for the container c2.
+        name = name.removeprefix("/")
+        for dins in self.dclt.containers.list(
+            all=True, filters={"name": name}, ignore_removed=True
+        ):
+            if dins.name == name:
+                return dins
+        return None
 
     def getContainerInstance(self, name: str, default=None) -> APPContainer:
         """Get the APPContainer instance with the given name.

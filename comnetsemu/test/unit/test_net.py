@@ -70,6 +70,20 @@ class TestVNFManager(unittest.TestCase):
         ret = self.net.pingAll()
         self.assertEqual(ret, 0.0)
 
+    def test_container_name_like_id(self):
+        """The start of a container ID is not the name of this container."""
+        h1 = self.net.get("h1")
+        for name in ("h1", "/h1"):
+            self.assertEqual(self.mgr._getDockerIns(name).id, h1.dins.id)
+        for name in (h1.dins.id[:2], h1.dins.id[:12], h1.dins.id):
+            with self.subTest(name=name):
+                self.assertIsNone(self.mgr._getDockerIns(name))
+        # A container with such a name can be removed.
+        name = h1.dins.id[:3]
+        self.mgr.addContainer(name, "h2", "dev_test", "bash", docker_args={})
+        self.mgr.removeContainer(name)
+        self.assertIsNone(self.mgr._getDockerIns(name))
+
     def test_container_crud(self):
         with self.assertRaises(KeyError):
             self.mgr.addContainer("foo", "foo", "dev_test", "/bin/bash", {})
