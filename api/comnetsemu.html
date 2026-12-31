@@ -63,6 +63,7 @@
 <li class="toctree-l4"><a class="reference internal" href="comnetsemu.log.html">comnetsemu.log module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="comnetsemu.net.html">comnetsemu.net module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="comnetsemu.node.html">comnetsemu.node module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.p4runtime.html">comnetsemu.p4runtime module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="comnetsemu.util.html">comnetsemu.util module</a></li>
 </ul>
 </li>
@@ -253,9 +254,11 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4RuntimeSwitch"><code class="docutils literal notranslate"><span class="pre">P4RuntimeSwitch</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4RuntimeSwitch.check_switch_started"><code class="docutils literal notranslate"><span class="pre">P4RuntimeSwitch.check_switch_started()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4RuntimeSwitch.connectController"><code class="docutils literal notranslate"><span class="pre">P4RuntimeSwitch.connectController()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4RuntimeSwitch.describe"><code class="docutils literal notranslate"><span class="pre">P4RuntimeSwitch.describe()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4RuntimeSwitch.grpcAddrInUse"><code class="docutils literal notranslate"><span class="pre">P4RuntimeSwitch.grpcAddrInUse()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4RuntimeSwitch.start"><code class="docutils literal notranslate"><span class="pre">P4RuntimeSwitch.start()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4RuntimeSwitch.stop"><code class="docutils literal notranslate"><span class="pre">P4RuntimeSwitch.stop()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4Switch"><code class="docutils literal notranslate"><span class="pre">P4Switch</span></code></a><ul>
@@ -270,6 +273,27 @@
 <li class="toctree-l3"><a class="reference internal" href="comnetsemu.node.html#comnetsemu.node.P4Switch.stop"><code class="docutils literal notranslate"><span class="pre">P4Switch.stop()</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="comnetsemu.p4runtime.html">comnetsemu.p4runtime module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.becomePrimary"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.becomePrimary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.buildTableEntry"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.buildTableEntry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.close"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.close()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.deleteTableEntry"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.deleteTableEntry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.insertTableEntry"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.insertTableEntry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.isPrimary"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.isPrimary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.modifyTableEntry"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.modifyTableEntry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.parseTableEntry"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.parseTableEntry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.readCounter"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.readCounter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.readTableEntries"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.readTableEntries()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.receivePacket"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.receivePacket()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.sendPacket"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.sendPacket()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.P4RuntimeController.setPipeline"><code class="docutils literal notranslate"><span class="pre">P4RuntimeController.setPipeline()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.encode"><code class="docutils literal notranslate"><span class="pre">encode()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="comnetsemu.p4runtime.html#comnetsemu.p4runtime.toInt"><code class="docutils literal notranslate"><span class="pre">toInt()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="comnetsemu.util.html">comnetsemu.util module</a><ul>

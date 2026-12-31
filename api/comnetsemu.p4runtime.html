@@ -1,0 +1,424 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>comnetsemu.p4runtime module &mdash; ComNetsEmu v0.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=98b44b8a" />
+
+  
+      <script src="../_static/jquery.js?v=958b65b0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=97b6c874"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="comnetsemu.util module" href="comnetsemu.util.html" />
+    <link rel="prev" title="comnetsemu.node module" href="comnetsemu.node.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ComNetsEmu
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">General Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap of ComNetsEmu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vm_setup_issues.html">Known VM Setup Issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">ComNetsEmu Python API</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="comnetsemu.html">comnetsemu package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="comnetsemu.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.builder.html">comnetsemu.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.clean.html">comnetsemu.clean module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.cli.html">comnetsemu.cli module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.exceptions.html">comnetsemu.exceptions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.log.html">comnetsemu.log module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.net.html">comnetsemu.net module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.node.html">comnetsemu.node module</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">comnetsemu.p4runtime module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comnetsemu.util.html">comnetsemu.util module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="comnetsemu.html#module-comnetsemu">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ComNetsEmu</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">ComNetsEmu Python API</a></li>
+          <li class="breadcrumb-item"><a href="comnetsemu.html">comnetsemu package</a></li>
+      <li class="breadcrumb-item active">comnetsemu.p4runtime module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/comnetsemu.p4runtime.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-comnetsemu.p4runtime">
+<span id="comnetsemu-p4runtime-module"></span><h1>comnetsemu.p4runtime module<a class="headerlink" href="#module-comnetsemu.p4runtime" title="Link to this heading"></a></h1>
+<p>This module contains a P4Runtime controller for BMv2 switches (<cite>P4RuntimeSwitch</cite>).</p>
+<p>It needs grpcio and the Python modules of P4Runtime (<cite>p4.v1</cite>, <cite>p4.config.v1</cite>), which
+the installer provides with p4lang-pi. The other modules of ComNetsEmu do not import it
+until it is used.</p>
+<p>The steps of a P4Runtime session are:</p>
+<ol class="arabic simple">
+<li><p>Open the stream channel and win the arbitration, to become the primary controller of
+the switch.</p></li>
+<li><p>Send the pipeline: the P4Info file and the BMv2 JSON file of the P4 program.</p></li>
+<li><p>Write and read table entries, read counters, send and receive packets. The names of
+the P4 program are translated into the IDs of the P4Info file.</p></li>
+</ol>
+<dl class="py class">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.p4runtime.</span></span><span class="sig-name descname"><span class="pre">P4RuntimeController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">election_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Controller for one P4Runtime switch.</p>
+<p>It can be used in a with statement, which closes the session at the end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>address</strong> (<em>str</em>) – Address of the gRPC server of the switch, e.g. 127.0.0.1:50051.</p></li>
+<li><p><strong>device_id</strong> (<em>int</em>) – Device ID of the switch.</p></li>
+<li><p><strong>election_id</strong> (<em>int</em>) – The controller with the highest ID is the primary one.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Variables<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>dropped_packets</strong> – Number of packets of the switch that were dropped, because too
+many of them waited for receivePacket().</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.becomePrimary">
+<span class="sig-name descname"><span class="pre">becomePrimary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wait</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.becomePrimary" title="Link to this definition"></a></dt>
+<dd><p>Wait until the switch confirms this controller as the primary one.</p>
+<p>Another primary controller could have sent another P4 program to the switch. Call
+setPipeline() after it has left.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>wait</strong> (<em>float</em>) – Seconds to wait for another primary controller to leave.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>RuntimeError</strong> – Another controller has a higher election ID.</p></li>
+<li><p><strong>TimeoutError</strong> – The switch does not answer.</p></li>
+<li><p><strong>grpc.RpcError</strong> – The connection failed, or another controller has the same
+election ID.</p></li>
+<li><p><strong>ConnectionError</strong> – The session was closed.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.buildTableEntry">
+<span class="sig-name descname"><span class="pre">buildTableEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">priority</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.buildTableEntry" title="Link to this definition"></a></dt>
+<dd><p>Build a table entry.</p>
+<p>Values are numbers or strings with an IPv4, IPv6 or MAC address.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>table</strong> (<em>str</em>) – Full name of the table, e.g. MyIngress.ipv4_lpm.</p></li>
+<li><p><strong>match</strong> (<em>dict</em>) – The match fields: name (e.g. hdr.ipv4.dstAddr) -&gt; value. The value
+of an LPM field is a tuple (value, prefix length), the one of a ternary field
+a tuple (value, mask). LPM and ternary fields that are left out match
+everything.</p></li>
+<li><p><strong>action</strong> (<em>str</em>) – Full name of the action, e.g. MyIngress.direct_to_port. It is not
+needed to delete an entry.</p></li>
+<li><p><strong>params</strong> (<em>dict</em>) – The parameters of the action: name -&gt; value.</p></li>
+<li><p><strong>priority</strong> (<em>int</em>) – Priority of the entry. Tables with a ternary field need it, the
+entry with the highest one wins. Other tables do not allow it.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>p4.v1.TableEntry</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.close" title="Link to this definition"></a></dt>
+<dd><p>End the session. The switch keeps its program and its table entries.</p>
+<p>After that, the methods that need the switch raise a ConnectionError.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.deleteTableEntry">
+<span class="sig-name descname"><span class="pre">deleteTableEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.deleteTableEntry" title="Link to this definition"></a></dt>
+<dd><p>Delete the entry with the same match fields. The action does not matter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>grpc.RpcError</strong> – E.g. there is no such entry.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.insertTableEntry">
+<span class="sig-name descname"><span class="pre">insertTableEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.insertTableEntry" title="Link to this definition"></a></dt>
+<dd><p>Insert an entry of buildTableEntry() into the switch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>grpc.RpcError</strong> – E.g. there is an entry with the same match fields.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.isPrimary">
+<span class="sig-name descname"><span class="pre">isPrimary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.isPrimary" title="Link to this definition"></a></dt>
+<dd><p>Return if the switch accepts changes from this controller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.modifyTableEntry">
+<span class="sig-name descname"><span class="pre">modifyTableEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.modifyTableEntry" title="Link to this definition"></a></dt>
+<dd><p>Replace the action of the entry with the same match fields.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>grpc.RpcError</strong> – E.g. there is no such entry.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.parseTableEntry">
+<span class="sig-name descname"><span class="pre">parseTableEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.parseTableEntry" title="Link to this definition"></a></dt>
+<dd><p>Translate a table entry of the switch back into names and numbers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>entry</strong> (<em>p4.v1.TableEntry</em>) – An entry of readTableEntries().</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The arguments of buildTableEntry() for this entry, with numbers as
+values.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.readCounter">
+<span class="sig-name descname"><span class="pre">readCounter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">counter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.readCounter" title="Link to this definition"></a></dt>
+<dd><p>Read one cell of an indirect counter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>counter</strong> (<em>str</em>) – Full name of the counter, e.g. MyIngress.port_counter.</p></li>
+<li><p><strong>index</strong> (<em>int</em>) – Index of the cell.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of packets and of bytes. The one that the counter does not
+count is 0.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.readTableEntries">
+<span class="sig-name descname"><span class="pre">readTableEntries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.readTableEntries" title="Link to this definition"></a></dt>
+<dd><p>Read all entries of a table from the switch, without the default action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>table</strong> (<em>str</em>) – Full name of the table.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list of p4.v1.TableEntry messages, see parseTableEntry().</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.receivePacket">
+<span class="sig-name descname"><span class="pre">receivePacket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.receivePacket" title="Link to this definition"></a></dt>
+<dd><p>Wait for a packet that the switch sends to the controller (packet-in).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeout</strong> (<em>float</em>) – Seconds to wait. The default waits until there is a packet.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple of the packet (bytes, from the Ethernet header on) and the
+fields of the header with the annotation &#64;controller_header(“packet_in”)
+(dict: name -&gt; number), or None after the timeout.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ConnectionError</strong> – The session was closed.</p></li>
+<li><p><strong>grpc.RpcError</strong> – The connection failed.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.sendPacket">
+<span class="sig-name descname"><span class="pre">sendPacket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.sendPacket" title="Link to this definition"></a></dt>
+<dd><p>Send a packet to the switch (packet-out). The switch needs a CPU port, see the
+parameter cpu_port of P4RuntimeSwitch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>payload</strong> (<em>bytes</em>) – The packet, from the Ethernet header on.</p></li>
+<li><p><strong>metadata</strong> (<em>dict</em>) – All fields of the header with the annotation
+&#64;controller_header(“packet_out”): name -&gt; value.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ConnectionError</strong> – The session was closed.</p></li>
+<li><p><strong>grpc.RpcError</strong> – The connection failed.</p></li>
+<li><p><strong>TimeoutError</strong> – Too many packets wait for the switch.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.P4RuntimeController.setPipeline">
+<span class="sig-name descname"><span class="pre">setPipeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p4info_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">json_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.p4runtime.P4RuntimeController.setPipeline" title="Link to this definition"></a></dt>
+<dd><p>Send the P4 program to the switch. The tables of the switch are empty
+afterwards. Packets that wait for receivePacket() are dropped.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p4info_path</strong> (<em>str</em>) – P4Info file in text format, written by p4c.</p></li>
+<li><p><strong>json_path</strong> (<em>str</em>) – BMv2 JSON file, written by p4c.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.encode">
+<span class="sig-prename descclassname"><span class="pre">comnetsemu.p4runtime.</span></span><span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bitwidth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#comnetsemu.p4runtime.encode" title="Link to this definition"></a></dt>
+<dd><p>Encode a value as P4Runtime expects it: big-endian, without leading zero bytes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – The value, see <cite>toInt</cite>.</p></li>
+<li><p><strong>bitwidth</strong> (<em>int</em>) – Width of the field in the P4 program, in bits.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – The value does not fit into the field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="comnetsemu.p4runtime.toInt">
+<span class="sig-prename descclassname"><span class="pre">comnetsemu.p4runtime.</span></span><span class="sig-name descname"><span class="pre">toInt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#comnetsemu.p4runtime.toInt" title="Link to this definition"></a></dt>
+<dd><p>Convert a value of a header field into a number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – A number, bytes (big-endian), or a string with an IPv4, IPv6 or MAC
+address.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="comnetsemu.node.html" class="btn btn-neutral float-left" title="comnetsemu.node module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="comnetsemu.util.html" class="btn btn-neutral float-right" title="comnetsemu.util module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 The Deutsche Telekom Chair of Communication Networks.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

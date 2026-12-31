@@ -14,6 +14,7 @@ Submodules
    comnetsemu.log
    comnetsemu.net
    comnetsemu.node
+   comnetsemu.p4runtime
    comnetsemu.util
 
 Module contents
