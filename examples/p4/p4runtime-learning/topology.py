@@ -47,11 +47,11 @@ class LearningController(threading.Thread):
         while True:
             try:
                 payload, metadata = self.controller.receivePacket()
+                self.packet_num += 1
+                self.handlePacket(payload, metadata["ingress_port"])
             except ConnectionError:
                 # The network was stopped.
                 return
-            self.packet_num += 1
-            self.handlePacket(payload, metadata["ingress_port"])
 
     def handlePacket(self, payload: bytes, in_port: int):
         dst = payload[0:6].hex(":")

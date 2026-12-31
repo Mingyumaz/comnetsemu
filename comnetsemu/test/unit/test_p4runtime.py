@@ -250,6 +250,12 @@ class TestP4RuntimeController(unittest.TestCase):
         self.assertEqual(len(self._parsed(LPM)), 1)
 
     def test_close(self):
+        # Also a packet that waits is not returned any more.
+        self.controller.sendPacket(bytes(14), {"egress_port": CPU_PORT})
+        deadline = time.monotonic() + 5
+        while not self.controller._packets and time.monotonic() < deadline:
+            time.sleep(0.05)
+        self.assertEqual(len(self.controller._packets), 1)
         self.controller.close()
         self.controller.close()
         for _ in range(2):
@@ -259,6 +265,11 @@ class TestP4RuntimeController(unittest.TestCase):
             self.controller.becomePrimary()
         with self.assertRaises(ConnectionError):
             self.controller.sendPacket(b"test", {"egress_port": CPU_PORT})
+        with self.assertRaises(ConnectionError):
+            self.controller.readTableEntries(LPM)
+        entry = self.controller.buildTableEntry(LPM, {}, SET_MARK, {"mark": 1})
+        with self.assertRaises(ConnectionError):
+            self.controller.insertTableEntry(entry)
 
     def test_reconnect(self):
         """The switch has forgotten a controller when close() returns."""

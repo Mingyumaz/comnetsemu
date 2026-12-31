@@ -114,6 +114,10 @@ class P4RuntimeController:
     def __exit__(self, *args):
         self.close()
 
+    def _checkOpen(self):
+        if self._closed:
+            raise ConnectionError("The controller is closed")
+
     def _nextRequest(self):
         """Give the requests to gRPC, until the session ends."""
         while True:
@@ -136,10 +140,9 @@ class P4RuntimeController:
                 or len(self._requests) < MAX_PACKETS,
                 TIMEOUT,
             )
+            self._checkOpen()
             if self._end is not None:
                 raise self._end
-            if self._closed:
-                raise ConnectionError("The controller is closed")
             if not space:
                 raise TimeoutError("The switch does not take the packets")
             self._requests.append(request)
@@ -247,6 +250,7 @@ class P4RuntimeController:
         request.config.p4info.CopyFrom(p4info)
         with open(json_path, "rb") as f:
             request.config.p4_device_config = f.read()
+        self._checkOpen()
         self.stub.SetForwardingPipelineConfig(request, timeout=TIMEOUT)
         # Only now the switch runs this program. The packets that still wait came from the
         # program before, which can have other fields in their header.
@@ -413,6 +417,7 @@ class P4RuntimeController:
         update = request.updates.add()
         update.type = update_type
         update.entity.table_entry.CopyFrom(entry)
+        self._checkOpen()
         self.stub.Write(request, timeout=TIMEOUT)
 
     def insertTableEntry(self, entry):
@@ -440,6 +445,7 @@ class P4RuntimeController:
         request = p4runtime_pb2.ReadRequest()
         request.device_id = self.device_id
         request.entities.append(entity)
+        self._checkOpen()
         return [
             entity
             for response in self.stub.Read(request, timeout=TIMEOUT)
@@ -524,8 +530,9 @@ class P4RuntimeController:
         """
         with self._changed:
             self._changed.wait_for(
-                lambda: self._packets or self._end is not None, timeout
+                lambda: self._packets or self._closed or self._end is not None, timeout
             )
+            self._checkOpen()
             if not self._packets:
                 if self._end is not None:
                     raise self._end
@@ -538,7 +545,10 @@ class P4RuntimeController:
         }
 
     def close(self):
-        """End the session. The switch keeps its program and its table entries."""
+        """End the session. The switch keeps its program and its table entries.
+
+        After that, the methods that need the switch raise a ConnectionError.
+        """
         with self._changed:
             if self._closed:
                 return
