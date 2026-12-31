@@ -9,6 +9,7 @@ __ https://github.com/mininet/mininet/blob/master/mininet/node.py
 This module is an extension of `mininet.node`__ with additional and customized nodes.
 """
 
+import ipaddress
 import os
 import pty
 import select
@@ -689,8 +690,9 @@ class P4RuntimeSwitch(P4Switch):
     :type grpc_port: int
     :param grpc_ip: Address that the P4Runtime gRPC server listens on. The server has no authentication:
         the default 0.0.0.0 lets every host that reaches this machine control the switch. Use 127.0.0.1
-        for a controller that runs on this machine.
+        for a controller that runs on this machine. An IPv6 address is given without brackets.
     :type grpc_ip: str
+    :raise ValueError: grpc_ip is not an IP address
     :param sw_path: Switch binary to execute. Must be available in system $PATH.
     :type sw_path: str
     :param log_file: The path of the logging file
@@ -716,7 +718,8 @@ class P4RuntimeSwitch(P4Switch):
         **kwargs,
     ):
         self.grpc_port = grpc_port
-        self.grpc_ip = grpc_ip
+        # Also keeps anything but an address out of the command line of the switch.
+        self.grpc_ip = ipaddress.ip_address(grpc_ip)
         if self.grpcAddrInUse():
             raise ConnectionRefusedError(
                 f"Switch {name} cannot bind gRPC port {grpc_port} because the port is already used."
@@ -729,7 +732,7 @@ class P4RuntimeSwitch(P4Switch):
     def grpcAddrInUse(self) -> bool:
         """Check if a server listens on the gRPC port, on an address that
         overlaps with grpc_ip: the same address or all addresses."""
-        return checkListeningOnAddr(self.grpc_ip, self.grpc_port)
+        return checkListeningOnAddr(str(self.grpc_ip), self.grpc_port)
 
     def check_switch_started(self, pid):
         for _ in range(P4_SWITCH_START_TIMEOUT * 2):
@@ -761,8 +764,12 @@ class P4RuntimeSwitch(P4Switch):
         if self.thrift_port:
             args.append("--thrift-port " + str(self.thrift_port))
         if self.grpc_port:
+            # gRPC wants an IPv6 address in brackets.
+            ip = "{}" if self.grpc_ip.version == 4 else "[{}]"
             args.append(
-                "-- --grpc-server-addr {}:{}".format(self.grpc_ip, self.grpc_port)
+                "-- --grpc-server-addr {}:{}".format(
+                    ip.format(self.grpc_ip), self.grpc_port
+                )
             )
         cmd = " ".join(args)
         info(cmd + "\n")

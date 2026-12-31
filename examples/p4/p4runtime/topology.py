@@ -65,6 +65,11 @@ def run_controller(p4info_path: str, json_path: str) -> dict:
         info(f"*** Controller: {len(entries)} entries read back from {TABLE}\n")
         routes = {}
         for entry in entries:
+            # An entry that matches everything has no match field, and an
+            # action like drop has no parameter: not one of the routes.
+            if len(entry.match) != 1 or len(entry.action.action.params) != 1:
+                print(f"Another entry in {TABLE}: {entry}")
+                continue
             address = ipaddress.IPv4Address(
                 int.from_bytes(entry.match[0].lpm.value, "big")
             )
