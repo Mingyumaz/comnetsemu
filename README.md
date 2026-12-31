@@ -1,5 +1,5 @@
-[![MIT Licensed](https://img.shields.io/github/license/stevelorenz/comnetsemu)](https://github.com/stevelorenz/comnetsemu/blob/master/LICENSE)
-[![ComNetsEmu CI](https://github.com/stevelorenz/comnetsemu/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/stevelorenz/comnetsemu/actions/workflows/ci.yml)
+[![MIT Licensed](https://img.shields.io/github/license/Mingyumaz/comnetsemu)](https://github.com/Mingyumaz/comnetsemu/blob/master/LICENSE)
+[![ComNetsEmu CI](https://github.com/Mingyumaz/comnetsemu/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Mingyumaz/comnetsemu/actions/workflows/ci.yml)
 
 ComNetsEmu
 ==========
@@ -13,20 +13,21 @@ ComNetsEmu
 >
 > - Nodes for BMv2 switches: `P4Switch`, `P4RuntimeSwitch` and `P4DockerHost`. They are based on the work of Zuo Xiang
 >   that is not part of the master branch of the original project.
-> - [P4 examples](./examples/p4/): single_switch, basic, calculator, ip-routing and p4runtime.
+> - [P4 examples](./examples/p4/): single_switch, basic, calculator, ip-routing, and three with a
+>   P4Runtime controller: p4runtime, p4runtime-learning and p4runtime-routing.
 > - [T4P4S example](./examples/t4p4s/README.md): a switch that T4P4S generates from a P4 program for DPDK.
 > - Not ported: the applications in [app](./app/) that need a Ryu controller. The Vagrant setup is not tested.
 >
 > [CHANGELOG](./CHANGELOG.md) lists all changes. The online API documentation that is linked below belongs to the
 > original project and does not describe them.
 
-This project has a online [Github page](https://stevelorenz.github.io/comnetsemu/) for Python API documentation and other useful documentation.
+The original project has a online [Github page](https://stevelorenz.github.io/comnetsemu/) for Python API documentation and other useful documentation.
 Please check it when you develop or use ComNetsEmu's Python APIs. 
 
 **INFO: This project is currently still under development [beta]. Version 1.0.0 has not yet been released.
 We try to make it stable but breaking changes might happen.**
 
-The repository is hosted both on the internal [Gitlab server of ComNets TUD](https://git.comnets.net/public-repo/comnetsemu) and
+The original repository is hosted both on the internal [Gitlab server of ComNets TUD](https://git.comnets.net/public-repo/comnetsemu) and
 [Github](https://github.com/stevelorenz/comnetsemu).
 The GitLab ComNets TUD is **read-only** for public users.
 For all public users, if you have a question or want to contribute, please create an issue or send a pull request **on Github**.
@@ -73,7 +74,7 @@ Common facts about ComNetsEmu:
     is installed on the test VM.
     RT-Tests can be used to evaluate the real-time performance of the current emulation system.
 
--   ComNetsEmu is mainly developed with **Python3.8**.
+-   ComNetsEmu is developed with the Python of Ubuntu 26.04 (**Python 3.14**) and needs at least Python 3.12.
     To reduce the complexity of dependencies (third-party packages, frameworks etc.),
 	ComNetsEmu tries to leverage as much of the powerful Python standard library as possible,
 	and prefers simple third-party dependencies when necessary.
@@ -126,7 +127,7 @@ just run the following commands to get a fully configured VM using vagrant with 
 
 ```bash
 $ cd ~
-$ git clone https://git.comnets.net/public-repo/comnetsemu.git
+$ git clone https://github.com/Mingyumaz/comnetsemu.git
 $ cd ./comnetsemu
 $ vagrant up comnetsemu
 # Take a coffee and wait about 15 minutes
@@ -263,7 +264,9 @@ Therefore, the user need to install them **only if** she or he wants to run that
 
 ## Development Guide and API Documentation
 
-Please check the online [documentation page](https://stevelorenz.github.io/comnetsemu/).
+Please check the online [documentation page](https://stevelorenz.github.io/comnetsemu/) of the original project.
+It does not describe the additions of this fork. `make doc` builds the documentation of this version
+in doc/build/html.
 
 ## Projects using ComNetsEmu
 

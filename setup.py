@@ -22,7 +22,8 @@ setup(
     author_email="zuo.xiang@tu-dresden.de",
     packages=find_packages(exclude=["app", "examples", "util", "venv"]),
     long_description=long_description,
-    url="https://github.com/stevelorenz/comnetsemu",
+    url="https://github.com/Mingyumaz/comnetsemu",
+    project_urls={"Original project": "https://github.com/stevelorenz/comnetsemu"},
     classifiers=[
         #   3 - Alpha
         #   4 - Beta

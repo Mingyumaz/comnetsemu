@@ -5,6 +5,35 @@ CHANGELOG is added until Beta v0.1.5, notable changes after this version MUST be
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 And this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+-   `P4Builder` names the P4Info file `<name>.p4info.txtpb` instead of `<name>.p4info.txt`: p4c gives a warning for
+	the old extension. Use the path that `build()` returns.
+-   A P4Switch or P4RuntimeSwitch that does not start is reported with the last lines of its log file.
+-   README, setup.py and the documentation point to this fork where they describe this version.
+-   CI: a run that fails or is stopped during the installation saves the deb packages that it has downloaded, and
+	the installation is stopped after 15 minutes. Most of its time is the download of the P4 packages, which varies a lot.
+
+### Added
+
+-   The module `comnetsemu.p4runtime` with the class `P4RuntimeController`: table entries with exact, LPM and ternary
+	match fields, counters, packet-in and packet-out. It replaces the controller.py of the example p4/p4runtime.
+-   `P4RuntimeSwitch.connectController()` returns a connected controller for the switch, and the parameter `cpu_port`
+	enables packet-in and packet-out.
+-   The example p4/p4runtime-learning: a learning switch with a P4Runtime controller.
+-   The example p4/p4runtime-routing: one P4Runtime controller for three switches.
+-   Unit tests for P4Switch, P4RuntimeSwitch, P4DockerHost and the P4Runtime controller.
+
+### Fixed
+
+-   `APPContainerManager.removeContainer()` could wait forever: Docker also takes a name for the start of a container
+	ID, so after "c2" was removed, it found e.g. the container c240d71b93be. This also blocked the unit tests now
+	and then.
+-   `P4RuntimeSwitch` did not start with `pcap_dump=True`.
+-   `P4Switch` waited forever for a switch that runs but does not open its Thrift port.
+
 ## v0.4.0 - 2026-12-31
 
 ### Changed
