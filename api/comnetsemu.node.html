@@ -289,7 +289,7 @@ gateway (e.g. the port of the P4 switch) is therefore set statically.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="comnetsemu.node.P4RuntimeSwitch">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">P4RuntimeSwitch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">json_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thrift_port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grpc_port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sw_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'simple_switch_grpc'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4RuntimeSwitch" title="Link to this definition"></a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">comnetsemu.node.</span></span><span class="sig-name descname"><span class="pre">P4RuntimeSwitch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">json_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thrift_port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grpc_port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sw_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'simple_switch_grpc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grpc_ip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'0.0.0.0'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4RuntimeSwitch" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#comnetsemu.node.P4Switch" title="comnetsemu.node.P4Switch"><code class="xref py py-class docutils literal notranslate"><span class="pre">P4Switch</span></code></a></p>
 <p>BMv2 switch with gRPC support.</p>
 <dl class="field-list simple">
@@ -298,7 +298,10 @@ gateway (e.g. the port of the P4 switch) is therefore set statically.</p>
 <li><p><strong>name</strong> (<em>str</em>) – Name of the switch</p></li>
 <li><p><strong>json_path</strong> (<em>str</em>) – Path to the P4 compiled JSON output</p></li>
 <li><p><strong>thrift_port</strong> (<em>int</em>) – Port of the Thrift server</p></li>
-<li><p><strong>grpc_port</strong> (<em>int</em>) – Port of the P4Rutime gRPC server</p></li>
+<li><p><strong>grpc_port</strong> (<em>int</em>) – Port of the P4Runtime gRPC server</p></li>
+<li><p><strong>grpc_ip</strong> (<em>str</em>) – Address that the P4Runtime gRPC server listens on. The server has no authentication:
+the default 0.0.0.0 lets every host that reaches this machine control the switch. Use 127.0.0.1
+for a controller that runs on this machine. An IPv6 address is given without brackets.</p></li>
 <li><p><strong>sw_path</strong> (<em>str</em>) – Switch binary to execute. Must be available in system $PATH.</p></li>
 <li><p><strong>log_file</strong> (<em>str</em>) – The path of the logging file</p></li>
 <li><p><strong>pcap_dump</strong> (<em>bool</em>) – Whether to dump pcap files to disk</p></li>
@@ -306,6 +309,9 @@ gateway (e.g. the port of the P4 switch) is therefore set statically.</p>
 <li><p><strong>device_id</strong> (<em>int</em>) – Unique ID for the switch</p></li>
 <li><p><strong>enable_debugger</strong> (<em>bool</em>) – Whether to enable debugger</p></li>
 </ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – grpc_ip is not an IP address</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -321,6 +327,13 @@ server is started at the end of the init process</p>
 <dt class="sig sig-object py" id="comnetsemu.node.P4RuntimeSwitch.describe">
 <span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#comnetsemu.node.P4RuntimeSwitch.describe" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="comnetsemu.node.P4RuntimeSwitch.grpcAddrInUse">
+<span class="sig-name descname"><span class="pre">grpcAddrInUse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#comnetsemu.node.P4RuntimeSwitch.grpcAddrInUse" title="Link to this definition"></a></dt>
+<dd><p>Check if a server listens on the gRPC port, on an address that
+overlaps with grpc_ip: the same address or all addresses.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="comnetsemu.node.P4RuntimeSwitch.start">
