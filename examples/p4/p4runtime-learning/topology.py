@@ -151,8 +151,8 @@ def run_test_topo(p4info_path: str, json_path: str) -> bool:
         # The hosts repeat an ARP request now and then, and this is a broadcast. Each of
         # the pings has two packets.
         ping_packets = 2 * HOST_NUM * (HOST_NUM - 1)
-        # There can be more entries: the interfaces of the hosts have a random address
-        # until Mininet sets the one from above, and can send IPv6 packets with it.
+        # There can be more entries: BMv2 also gets the IPv6 packets that the kernel
+        # sends on the interfaces of the switch.
         known = hosts.items() <= entries.items()
         return loss == 0 and known and second_num < ping_packets
     finally:

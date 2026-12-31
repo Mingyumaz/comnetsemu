@@ -29,7 +29,7 @@ Packets sent to the controller by the second pingAll: 0
 ```
 
 The numbers vary: hosts repeat ARP requests, and these are broadcasts. There can also be more
-addresses, because an interface has a random address until the emulator sets the one of the host.
+addresses: BMv2 also gets the IPv6 packets that the kernel sends on the interfaces of the switch.
 
 In the P4 program, note the annotations `@controller_header("packet_in")` and
 `@controller_header("packet_out")`, and that `CPU_PORT` is the `cpu_port` of the `P4RuntimeSwitch`.
