@@ -35,6 +35,8 @@ sudo docker image ls dev_test
 | [calculator](./calculator) | 2 hosts, 1 switch | A custom header: the switch calculates and answers. |
 | [ip-routing](./ip-routing) | 6 hosts, 4 switches, 2 routers | Static IP routing with a second P4 program. |
 | [p4runtime](./p4runtime) | 2 hosts, 1 switch | A P4Runtime controller sends the pipeline and the table entries over gRPC. |
+| [p4runtime-learning](./p4runtime-learning) | 3 hosts, 1 switch | The switch sends packets to the controller, which learns addresses (packet-in, packet-out). |
+| [p4runtime-routing](./p4runtime-routing) | 3 hosts, 3 switches | One controller calculates the paths for all switches, changes them and reads counters. |
 
 Run an example from its own directory, as root:
 
@@ -78,16 +80,48 @@ Things to know:
   used in the command files. The interface is named `s1-eth2`.
 - **Thrift ports.** Every switch needs its own `thrift_port`. To talk to a running switch:
   `simple_switch_CLI --thrift-port 9081`.
-- **P4Runtime.** A `P4RuntimeSwitch` also needs its own `grpc_port`. The [p4runtime](./p4runtime)
-  example shows a controller for it. The gRPC server has no authentication and listens on all
-  addresses by default; `grpc_ip="127.0.0.1"` limits it to controllers on the same machine.
+- **P4Runtime.** A `P4RuntimeSwitch` also needs its own `grpc_port`. The gRPC server has no
+  authentication and listens on all addresses by default; `grpc_ip="127.0.0.1"` limits it to
+  controllers on the same machine. See below for the controller.
 - **ARP.** The P4 programs here do not answer ARP requests. `autoStaticArp=True` gives the hosts
   the MAC addresses of each other, and `setStaticRoute` sets the MAC address of the gateway.
 - **Hosts are Docker containers.** They keep their default route to the Docker bridge (`eth0`);
   the example only adds a route for `10.0.0.0/16` on the emulated interface (`h1-eth0`).
 - **Logs.** Each switch writes to `/tmp/p4s.<name>.log`.
+- **Links that are down.** Do not use `link s1 s2 down` with BMv2 switches. In a test, the switches at
+  both ends then did not forward packets on their other ports any more.
 - **Link warnings.** `sch_htb: quantum of class 50001 is big` at start-up comes from Mininet's
   traffic shaping on links of 20 Mbit/s and more. It can be ignored.
+
+## P4Runtime controller
+
+`P4RuntimeSwitch.connectController()` returns a `P4RuntimeController`
+([comnetsemu/p4runtime.py](../../comnetsemu/p4runtime.py)) for a running switch:
+
+```python
+json_out, p4info_out = P4Builder(p4_src="./routing.p4").build()
+s1 = net.addSwitch("s1", cls=P4RuntimeSwitch, json_path=json_out.as_posix(),
+                   thrift_port=9090, grpc_port=50051, grpc_ip="127.0.0.1")
+...
+net.start()
+
+controller = s1.connectController()
+controller.setPipeline(p4info_out.as_posix(), json_out.as_posix())
+entry = controller.buildTableEntry(
+    "MyIngress.ipv4_lpm", {"hdr.ipv4.dstAddr": ("10.0.0.1", 32)}, "MyIngress.forward", {"port": 1})
+controller.insertTableEntry(entry)
+```
+
+| Function | Purpose |
+|---|---|
+| `buildTableEntry`, `parseTableEntry` | Translate between names and the IDs of P4Runtime. Fields with an exact, LPM or ternary match are supported. |
+| `insertTableEntry`, `modifyTableEntry`, `deleteTableEntry`, `readTableEntries` | Change and read a table. |
+| `readCounter` | Read a cell of an indirect counter. |
+| `receivePacket`, `sendPacket` | Packet-in and packet-out. The switch needs a `cpu_port`. Up to 1024 packets wait for `receivePacket`, more are dropped. |
+
+It is a small class to read and to extend, not a complete client. For more, see the
+[P4Runtime specification](https://p4.org/specs/) and
+[p4runtime-shell](https://github.com/p4lang/p4runtime-shell).
 
 ## References
 

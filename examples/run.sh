@@ -43,7 +43,7 @@ run_examples() {
 	python3 ./topology.py
 	popd
 
-	for p4_example in basic calculator ip-routing p4runtime; do
+	for p4_example in basic calculator ip-routing p4runtime p4runtime-learning p4runtime-routing; do
 		pushd "$PWD"
 		cd "./p4/$p4_example/"
 		echo "- Run p4/$p4_example example."
